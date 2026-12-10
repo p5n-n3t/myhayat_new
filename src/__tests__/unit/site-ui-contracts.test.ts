@@ -7,7 +7,7 @@ import { brandButtonClasses } from "@/components/ui/MyHayatButton";
 
 describe("My Hayat CTA and visual contracts", () => {
   test("navigation CTA is a real anchor with no nested button", () => {
-    const html = renderToStaticMarkup(createElement(BrandLinkButton, { href: "/chat" }, "Try Demo"));
+    const html = renderToStaticMarkup(createElement(BrandLinkButton, { href: "/chat", children: "Try Demo" }));
     expect(html).toContain('href="/chat"');
     expect(html).not.toContain("<button");
     expect(html).toContain("bg-myhayat-pink");

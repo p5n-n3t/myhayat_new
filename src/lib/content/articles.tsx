@@ -1,218 +1,114 @@
 import React from "react";
 
 export const ARTICLES: Record<string, {
+  kind?: "design-note" | "illustrative-story";
   en: { title: string; body: React.ReactNode };
   ar: { title: string; body: React.ReactNode };
 }> = {
   "purpose-built-ai": {
+    kind: "design-note",
     en: {
-      title: "Purpose Built Ai",
+      title: "Designing for Lebanese Arabic and Arabizi",
       body: (
         <>
-          <p className="lead">This article explores the deep intersections of clinical psychology, AI technology, and the unique mental health landscape of Lebanon.</p>
-          <h2>Understanding the Context</h2>
-          <p>Our approach at My Hayat is fundamentally different. By leveraging purpose-built AI trained on anonymized clinical data, we can provide support that is both therapeutically sound and culturally resonant.</p>
-          <h2>Why It Matters</h2>
-          <p>When mental health tools are designed without cultural specificity, they often fail to connect with the very people they are trying to help. Generic advice like "take a mental health day" doesn't resonate in a collapsing economy where survival is the daily goal.</p>
-          <h3>The Clinical Approach</h3>
-          <ul>
-            <li><strong>Minimized Exposure:</strong> Reducing harm by gathering context instead of dispensing generic advice.</li>
-            <li><strong>Pattern Recognition:</strong> Identifying longitudinal emotional patterns that users might miss.</li>
-            <li><strong>Cultural Nuance:</strong> Understanding the weight of Lebanese Arabic idioms.</li>
-          </ul>
-          <blockquote>"True innovation in mental health tech isn't just about better algorithms; it's about deeper empathy encoded into those algorithms."</blockquote>
-          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a safer, more effective mental health companion for the Lebanese community.</p>
+          <p className="lead">Why everyday language and local context matter when designing a reflective chat experience.</p>
+          <p>A useful language check starts with examples of how people actually write, including Arabic script, Arabizi, and messages that mix languages. The aim is to see whether the same prompt still feels readable and natural when a person switches register mid-sentence.</p>
         </>
-      )
+      ),
     },
     ar: {
-      title: "مقال: Purpose Built Ai",
+      title: "التصميم للهجة اللبنانية والعربيزي",
       body: (
         <>
-          <p className="lead" dir="rtl">يستكشف هذا المقال التقاطعات بين علم النفس السريري وتكنولوجيا الذكاء الاصطناعي والمشهد الفريد للصحة النفسية في لبنان.</p>
-          <h2 dir="rtl">فهم السياق</h2>
-          <p dir="rtl">نهجنا في 'ماي حياة' مختلف جذرياً. من خلال الاستفادة من الذكاء الاصطناعي المخصص والمدرب على بيانات سريرية مجهولة، يمكننا تقديم دعم سليم علاجياً ومتوافق ثقافياً.</p>
-          <h2 dir="rtl">لماذا هذا مهم</h2>
-          <p dir="rtl">عندما يتم تصميم أدوات الصحة النفسية دون خصوصية ثقافية، فإنها تفشل في التواصل مع الأشخاص. النصائح مثل 'خذ يوم إجازة' لا تجد صدى في اقتصاد منهار حيث البقاء هو الهدف.</p>
-          <h3 dir="rtl">النهج السريري</h3>
-          <ul dir="rtl" className="text-right">
-            <li><strong>تقليل التعرض للأذى:</strong> تقليل الضرر عن طريق جمع السياق بدلاً من نصائح عامة.</li>
-            <li><strong>التعرف على الأنماط:</strong> تحديد الأنماط العاطفية التي قد يغفل عنها المستخدمون.</li>
-            <li><strong>الفروق الثقافية:</strong> فهم ثقل المصطلحات باللغة العربية اللبنانية.</li>
-          </ul>
-          <blockquote dir="rtl">"الابتكار الحقيقي في تكنولوجيا الصحة النفسية لا يتعلق فقط بخوارزميات أفضل؛ بل بتعاطف أعمق."</blockquote>
-          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني رفيقاً أكثر أماناً وفعالية للمجتمع اللبناني.</p>
+          <p className="lead" dir="rtl">لماذا تهم اللغة اليومية والسياق المحلي عند تصميم محادثات تساعد على التأمل.</p>
+          <p>يبدأ اختبار اللغة بأمثلة تشبه كتابة الناس في الواقع، بالعربية أو العربيزي أو بمزيج من لغات عدّة. والهدف هو معرفة ما إذا بقي الردّ واضحاً وطبيعياً عندما يغيّر الشخص طريقة كلامه في الجملة نفسها.</p>
         </>
-      )
-    }
+      ),
+    },
   },
   "real-world-outcomes": {
+    kind: "design-note",
     en: {
-      title: "Real World Outcomes",
+      title: "What an Outcomes Study Would Need to Measure",
       body: (
         <>
-          <p className="lead">This article explores the deep intersections of clinical psychology, AI technology, and the unique mental health landscape of Lebanon.</p>
-          <h2>Understanding the Context</h2>
-          <p>Our approach at My Hayat is fundamentally different. By leveraging purpose-built AI trained on anonymized clinical data, we can provide support that is both therapeutically sound and culturally resonant.</p>
-          <h2>Why It Matters</h2>
-          <p>When mental health tools are designed without cultural specificity, they often fail to connect with the very people they are trying to help. Generic advice like "take a mental health day" doesn't resonate in a collapsing economy where survival is the daily goal.</p>
-          <h3>The Clinical Approach</h3>
-          <ul>
-            <li><strong>Minimized Exposure:</strong> Reducing harm by gathering context instead of dispensing generic advice.</li>
-            <li><strong>Pattern Recognition:</strong> Identifying longitudinal emotional patterns that users might miss.</li>
-            <li><strong>Cultural Nuance:</strong> Understanding the weight of Lebanese Arabic idioms.</li>
-          </ul>
-          <blockquote>"True innovation in mental health tech isn't just about better algorithms; it's about deeper empathy encoded into those algorithms."</blockquote>
-          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a safer, more effective mental health companion for the Lebanese community.</p>
+          <p className="lead">A look at the kinds of evidence needed to tell whether a tool improves outcomes. My Hayat is not reporting user outcomes here.</p>
+          <p>An outcomes study would need a defined group of participants, a clear measure of change, and a comparison that helps distinguish the tool’s effect from other changes in people’s lives. A prototype walkthrough is not evidence of a health benefit.</p>
         </>
-      )
+      ),
     },
     ar: {
-      title: "مقال: Real World Outcomes",
+      title: "ما الذي ينبغي أن تقيسه دراسة النتائج؟",
       body: (
         <>
-          <p className="lead" dir="rtl">يستكشف هذا المقال التقاطعات بين علم النفس السريري وتكنولوجيا الذكاء الاصطناعي والمشهد الفريد للصحة النفسية في لبنان.</p>
-          <h2 dir="rtl">فهم السياق</h2>
-          <p dir="rtl">نهجنا في 'ماي حياة' مختلف جذرياً. من خلال الاستفادة من الذكاء الاصطناعي المخصص والمدرب على بيانات سريرية مجهولة، يمكننا تقديم دعم سليم علاجياً ومتوافق ثقافياً.</p>
-          <h2 dir="rtl">لماذا هذا مهم</h2>
-          <p dir="rtl">عندما يتم تصميم أدوات الصحة النفسية دون خصوصية ثقافية، فإنها تفشل في التواصل مع الأشخاص. النصائح مثل 'خذ يوم إجازة' لا تجد صدى في اقتصاد منهار حيث البقاء هو الهدف.</p>
-          <h3 dir="rtl">النهج السريري</h3>
-          <ul dir="rtl" className="text-right">
-            <li><strong>تقليل التعرض للأذى:</strong> تقليل الضرر عن طريق جمع السياق بدلاً من نصائح عامة.</li>
-            <li><strong>التعرف على الأنماط:</strong> تحديد الأنماط العاطفية التي قد يغفل عنها المستخدمون.</li>
-            <li><strong>الفروق الثقافية:</strong> فهم ثقل المصطلحات باللغة العربية اللبنانية.</li>
-          </ul>
-          <blockquote dir="rtl">"الابتكار الحقيقي في تكنولوجيا الصحة النفسية لا يتعلق فقط بخوارزميات أفضل؛ بل بتعاطف أعمق."</blockquote>
-          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني رفيقاً أكثر أماناً وفعالية للمجتمع اللبناني.</p>
+          <p className="lead" dir="rtl">ما الأدلة اللازمة لمعرفة ما إذا كانت الأداة تحسّن النتائج؟ لا تعرض ماي حياة هنا نتائج للمستخدمين.</p>
+          <p>تحتاج دراسة النتائج إلى تحديد المشاركين وطريقة قياس التغيّر ومقارنة تساعد على تمييز أثر الأداة عن التغيّرات الأخرى في حياة الناس. تجربة النموذج الأولي ليست دليلاً على فائدة صحية.</p>
         </>
-      )
-    }
+      ),
+    },
   },
   "dose-response": {
+    kind: "design-note",
     en: {
-      title: "Dose Response",
+      title: "Engagement Is Not an Outcome",
       body: (
         <>
-          <p className="lead">This article explores the deep intersections of clinical psychology, AI technology, and the unique mental health landscape of Lebanon.</p>
-          <h2>Understanding the Context</h2>
-          <p>Our approach at My Hayat is fundamentally different. By leveraging purpose-built AI trained on anonymized clinical data, we can provide support that is both therapeutically sound and culturally resonant.</p>
-          <h2>Why It Matters</h2>
-          <p>When mental health tools are designed without cultural specificity, they often fail to connect with the very people they are trying to help. Generic advice like "take a mental health day" doesn't resonate in a collapsing economy where survival is the daily goal.</p>
-          <h3>The Clinical Approach</h3>
-          <ul>
-            <li><strong>Minimized Exposure:</strong> Reducing harm by gathering context instead of dispensing generic advice.</li>
-            <li><strong>Pattern Recognition:</strong> Identifying longitudinal emotional patterns that users might miss.</li>
-            <li><strong>Cultural Nuance:</strong> Understanding the weight of Lebanese Arabic idioms.</li>
-          </ul>
-          <blockquote>"True innovation in mental health tech isn't just about better algorithms; it's about deeper empathy encoded into those algorithms."</blockquote>
-          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a safer, more effective mental health companion for the Lebanese community.</p>
+          <p className="lead">Why time spent chatting cannot, on its own, tell us whether someone feels or functions better.</p>
+          <p>Someone may return because they found a feature helpful, or because they are having a harder week. Usage alone cannot distinguish these possibilities. Engagement is useful for product design, but it should be reported separately from health outcomes.</p>
         </>
-      )
+      ),
     },
     ar: {
-      title: "مقال: Dose Response",
+      title: "التفاعل ليس نتيجة بحد ذاته",
       body: (
         <>
-          <p className="lead" dir="rtl">يستكشف هذا المقال التقاطعات بين علم النفس السريري وتكنولوجيا الذكاء الاصطناعي والمشهد الفريد للصحة النفسية في لبنان.</p>
-          <h2 dir="rtl">فهم السياق</h2>
-          <p dir="rtl">نهجنا في 'ماي حياة' مختلف جذرياً. من خلال الاستفادة من الذكاء الاصطناعي المخصص والمدرب على بيانات سريرية مجهولة، يمكننا تقديم دعم سليم علاجياً ومتوافق ثقافياً.</p>
-          <h2 dir="rtl">لماذا هذا مهم</h2>
-          <p dir="rtl">عندما يتم تصميم أدوات الصحة النفسية دون خصوصية ثقافية، فإنها تفشل في التواصل مع الأشخاص. النصائح مثل 'خذ يوم إجازة' لا تجد صدى في اقتصاد منهار حيث البقاء هو الهدف.</p>
-          <h3 dir="rtl">النهج السريري</h3>
-          <ul dir="rtl" className="text-right">
-            <li><strong>تقليل التعرض للأذى:</strong> تقليل الضرر عن طريق جمع السياق بدلاً من نصائح عامة.</li>
-            <li><strong>التعرف على الأنماط:</strong> تحديد الأنماط العاطفية التي قد يغفل عنها المستخدمون.</li>
-            <li><strong>الفروق الثقافية:</strong> فهم ثقل المصطلحات باللغة العربية اللبنانية.</li>
-          </ul>
-          <blockquote dir="rtl">"الابتكار الحقيقي في تكنولوجيا الصحة النفسية لا يتعلق فقط بخوارزميات أفضل؛ بل بتعاطف أعمق."</blockquote>
-          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني رفيقاً أكثر أماناً وفعالية للمجتمع اللبناني.</p>
+          <p className="lead" dir="rtl">الوقت الذي يقضيه الشخص في المحادثة لا يكفي لمعرفة ما إذا كان حاله قد تحسّن.</p>
+          <p>قد يعود الشخص لأن ميزة ما كانت مفيدة، أو لأن أسبوعه كان أصعب. الاستخدام وحده لا يميّز بين الحالتين. يفيد قياس التفاعل في تصميم المنتج، لكن ينبغي عرضه بمعزل عن النتائج الصحية.</p>
         </>
-      )
-    }
+      ),
+    },
   },
   "safety-benchmarks": {
+    kind: "design-note",
     en: {
-      title: "Safety Benchmarks",
+      title: "How to Think About Safety Benchmarks",
       body: (
         <>
-          <p className="lead">This article explores the deep intersections of clinical psychology, AI technology, and the unique mental health landscape of Lebanon.</p>
-          <h2>Understanding the Context</h2>
-          <p>Our approach at My Hayat is fundamentally different. By leveraging purpose-built AI trained on anonymized clinical data, we can provide support that is both therapeutically sound and culturally resonant.</p>
-          <h2>Why It Matters</h2>
-          <p>When mental health tools are designed without cultural specificity, they often fail to connect with the very people they are trying to help. Generic advice like "take a mental health day" doesn't resonate in a collapsing economy where survival is the daily goal.</p>
-          <h3>The Clinical Approach</h3>
-          <ul>
-            <li><strong>Minimized Exposure:</strong> Reducing harm by gathering context instead of dispensing generic advice.</li>
-            <li><strong>Pattern Recognition:</strong> Identifying longitudinal emotional patterns that users might miss.</li>
-            <li><strong>Cultural Nuance:</strong> Understanding the weight of Lebanese Arabic idioms.</li>
-          </ul>
-          <blockquote>"True innovation in mental health tech isn't just about better algorithms; it's about deeper empathy encoded into those algorithms."</blockquote>
-          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a safer, more effective mental health companion for the Lebanese community.</p>
+          <p className="lead">How test scenarios, clear rating criteria, and acknowledged limits can make a safety evaluation easier to interpret. No comparative score is reported here.</p>
+          <p>A benchmark should say what counted as an unsafe reply, which test cases and languages were included, and how reviewers resolved disagreements. Tests can reveal failure modes, but they cannot guarantee safety in a live conversation.</p>
         </>
-      )
+      ),
     },
     ar: {
-      title: "مقال: Safety Benchmarks",
+      title: "كيف نفهم اختبارات السلامة؟",
       body: (
         <>
-          <p className="lead" dir="rtl">يستكشف هذا المقال التقاطعات بين علم النفس السريري وتكنولوجيا الذكاء الاصطناعي والمشهد الفريد للصحة النفسية في لبنان.</p>
-          <h2 dir="rtl">فهم السياق</h2>
-          <p dir="rtl">نهجنا في 'ماي حياة' مختلف جذرياً. من خلال الاستفادة من الذكاء الاصطناعي المخصص والمدرب على بيانات سريرية مجهولة، يمكننا تقديم دعم سليم علاجياً ومتوافق ثقافياً.</p>
-          <h2 dir="rtl">لماذا هذا مهم</h2>
-          <p dir="rtl">عندما يتم تصميم أدوات الصحة النفسية دون خصوصية ثقافية، فإنها تفشل في التواصل مع الأشخاص. النصائح مثل 'خذ يوم إجازة' لا تجد صدى في اقتصاد منهار حيث البقاء هو الهدف.</p>
-          <h3 dir="rtl">النهج السريري</h3>
-          <ul dir="rtl" className="text-right">
-            <li><strong>تقليل التعرض للأذى:</strong> تقليل الضرر عن طريق جمع السياق بدلاً من نصائح عامة.</li>
-            <li><strong>التعرف على الأنماط:</strong> تحديد الأنماط العاطفية التي قد يغفل عنها المستخدمون.</li>
-            <li><strong>الفروق الثقافية:</strong> فهم ثقل المصطلحات باللغة العربية اللبنانية.</li>
-          </ul>
-          <blockquote dir="rtl">"الابتكار الحقيقي في تكنولوجيا الصحة النفسية لا يتعلق فقط بخوارزميات أفضل؛ بل بتعاطف أعمق."</blockquote>
-          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني رفيقاً أكثر أماناً وفعالية للمجتمع اللبناني.</p>
+          <p className="lead" dir="rtl">تساعد سيناريوهات الاختبار ومعايير التقييم الواضحة وشرح حدودها على فهم النتائج. لا ننشر هنا نتيجة مقارنة.</p>
+          <p>ينبغي أن يوضح اختبار السلامة ما الذي يُعتبر ردّاً غير آمن، وأي سيناريوهات ولغات شملها، وكيف عالج المراجعون اختلافهم. تكشف الاختبارات مواضع الخلل، لكنها لا تضمن السلامة في المحادثات الفعلية.</p>
         </>
-      )
-    }
+      ),
+    },
   },
   "behavioral-activation": {
+    kind: "design-note",
     en: {
-      title: "Behavioral Activation",
+      title: "Language, Routines, and Reflection",
       body: (
         <>
-          <p className="lead">This article explores the deep intersections of clinical psychology, AI technology, and the unique mental health landscape of Lebanon.</p>
-          <h2>Understanding the Context</h2>
-          <p>Our approach at My Hayat is fundamentally different. By leveraging purpose-built AI trained on anonymized clinical data, we can provide support that is both therapeutically sound and culturally resonant.</p>
-          <h2>Why It Matters</h2>
-          <p>When mental health tools are designed without cultural specificity, they often fail to connect with the very people they are trying to help. Generic advice like "take a mental health day" doesn't resonate in a collapsing economy where survival is the daily goal.</p>
-          <h3>The Clinical Approach</h3>
-          <ul>
-            <li><strong>Minimized Exposure:</strong> Reducing harm by gathering context instead of dispensing generic advice.</li>
-            <li><strong>Pattern Recognition:</strong> Identifying longitudinal emotional patterns that users might miss.</li>
-            <li><strong>Cultural Nuance:</strong> Understanding the weight of Lebanese Arabic idioms.</li>
-          </ul>
-          <blockquote>"True innovation in mental health tech isn't just about better algorithms; it's about deeper empathy encoded into those algorithms."</blockquote>
-          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a safer, more effective mental health companion for the Lebanese community.</p>
+          <p className="lead">Why noticing changes in daily routines can be a prompt for reflection, without drawing clinical conclusions from a conversation.</p>
+          <p>A check-in can ask about one concrete routine instead of assuming what a choice of words means. The person can decide whether a pattern feels useful to reflect on; a chat does not establish why the pattern occurred.</p>
         </>
-      )
+      ),
     },
     ar: {
-      title: "مقال: Behavioral Activation",
+      title: "اللغة والعادات اليومية والتأمل",
       body: (
         <>
-          <p className="lead" dir="rtl">يستكشف هذا المقال التقاطعات بين علم النفس السريري وتكنولوجيا الذكاء الاصطناعي والمشهد الفريد للصحة النفسية في لبنان.</p>
-          <h2 dir="rtl">فهم السياق</h2>
-          <p dir="rtl">نهجنا في 'ماي حياة' مختلف جذرياً. من خلال الاستفادة من الذكاء الاصطناعي المخصص والمدرب على بيانات سريرية مجهولة، يمكننا تقديم دعم سليم علاجياً ومتوافق ثقافياً.</p>
-          <h2 dir="rtl">لماذا هذا مهم</h2>
-          <p dir="rtl">عندما يتم تصميم أدوات الصحة النفسية دون خصوصية ثقافية، فإنها تفشل في التواصل مع الأشخاص. النصائح مثل 'خذ يوم إجازة' لا تجد صدى في اقتصاد منهار حيث البقاء هو الهدف.</p>
-          <h3 dir="rtl">النهج السريري</h3>
-          <ul dir="rtl" className="text-right">
-            <li><strong>تقليل التعرض للأذى:</strong> تقليل الضرر عن طريق جمع السياق بدلاً من نصائح عامة.</li>
-            <li><strong>التعرف على الأنماط:</strong> تحديد الأنماط العاطفية التي قد يغفل عنها المستخدمون.</li>
-            <li><strong>الفروق الثقافية:</strong> فهم ثقل المصطلحات باللغة العربية اللبنانية.</li>
-          </ul>
-          <blockquote dir="rtl">"الابتكار الحقيقي في تكنولوجيا الصحة النفسية لا يتعلق فقط بخوارزميات أفضل؛ بل بتعاطف أعمق."</blockquote>
-          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني رفيقاً أكثر أماناً وفعالية للمجتمع اللبناني.</p>
+          <p className="lead" dir="rtl">قد تكون ملاحظة تغيّر العادات اليومية مدخلاً للتأمل، من دون استخلاص نتائج سريرية من المحادثة.</p>
+          <p>قد تبدأ المحادثة القصيرة بسؤال عن عادة يومية محددة بدلاً من افتراض معنى اختيار الكلمات. يقرّر الشخص إن كان النمط مفيداً للتأمل؛ فالمحادثة لا تحدّد سبب ظهوره.</p>
         </>
-      )
-    }
+      ),
+    },
   },
   "grounding-techniques": {
     en: {
@@ -221,17 +117,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead">This article explores the deep intersections of clinical psychology, AI technology, and the unique mental health landscape of Lebanon.</p>
           <h2>Understanding the Context</h2>
-          <p>Our approach at My Hayat is fundamentally different. By leveraging purpose-built AI trained on anonymized clinical data, we can provide support that is both therapeutically sound and culturally resonant.</p>
+          <p>My Hayat is a pre-beta prototype designed around Lebanese Arabic and Arabizi. These educational notes are not a report of clinical outcomes.</p>
           <h2>Why It Matters</h2>
           <p>When mental health tools are designed without cultural specificity, they often fail to connect with the very people they are trying to help. Generic advice like "take a mental health day" doesn't resonate in a collapsing economy where survival is the daily goal.</p>
-          <h3>The Clinical Approach</h3>
+          <h3>Prototype Design</h3>
           <ul>
             <li><strong>Minimized Exposure:</strong> Reducing harm by gathering context instead of dispensing generic advice.</li>
             <li><strong>Pattern Recognition:</strong> Identifying longitudinal emotional patterns that users might miss.</li>
             <li><strong>Cultural Nuance:</strong> Understanding the weight of Lebanese Arabic idioms.</li>
           </ul>
           <blockquote>"True innovation in mental health tech isn't just about better algorithms; it's about deeper empathy encoded into those algorithms."</blockquote>
-          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a safer, more effective mental health companion for the Lebanese community.</p>
+          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a prototype for reflective conversations for the Lebanese community.</p>
         </>
       )
     },
@@ -241,17 +137,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead" dir="rtl">يستكشف هذا المقال التقاطعات بين علم النفس السريري وتكنولوجيا الذكاء الاصطناعي والمشهد الفريد للصحة النفسية في لبنان.</p>
           <h2 dir="rtl">فهم السياق</h2>
-          <p dir="rtl">نهجنا في 'ماي حياة' مختلف جذرياً. من خلال الاستفادة من الذكاء الاصطناعي المخصص والمدرب على بيانات سريرية مجهولة، يمكننا تقديم دعم سليم علاجياً ومتوافق ثقافياً.</p>
+          <p dir="rtl">ماي حياة نموذج تجريبي مبكر يركّز على اللهجة اللبنانية والعربيزي. هذه الملاحظات التثقيفية لا تعرض نتائج سريرية.</p>
           <h2 dir="rtl">لماذا هذا مهم</h2>
           <p dir="rtl">عندما يتم تصميم أدوات الصحة النفسية دون خصوصية ثقافية، فإنها تفشل في التواصل مع الأشخاص. النصائح مثل 'خذ يوم إجازة' لا تجد صدى في اقتصاد منهار حيث البقاء هو الهدف.</p>
-          <h3 dir="rtl">النهج السريري</h3>
+          <h3 dir="rtl">تصميم النموذج التجريبي</h3>
           <ul dir="rtl" className="text-right">
             <li><strong>تقليل التعرض للأذى:</strong> تقليل الضرر عن طريق جمع السياق بدلاً من نصائح عامة.</li>
             <li><strong>التعرف على الأنماط:</strong> تحديد الأنماط العاطفية التي قد يغفل عنها المستخدمون.</li>
             <li><strong>الفروق الثقافية:</strong> فهم ثقل المصطلحات باللغة العربية اللبنانية.</li>
           </ul>
           <blockquote dir="rtl">"الابتكار الحقيقي في تكنولوجيا الصحة النفسية لا يتعلق فقط بخوارزميات أفضل؛ بل بتعاطف أعمق."</blockquote>
-          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني رفيقاً أكثر أماناً وفعالية للمجتمع اللبناني.</p>
+          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني نموذجاً أولياً للمحادثات التأملية للمجتمع اللبناني.</p>
         </>
       )
     }
@@ -263,17 +159,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead">This article explores the deep intersections of clinical psychology, AI technology, and the unique mental health landscape of Lebanon.</p>
           <h2>Understanding the Context</h2>
-          <p>Our approach at My Hayat is fundamentally different. By leveraging purpose-built AI trained on anonymized clinical data, we can provide support that is both therapeutically sound and culturally resonant.</p>
+          <p>My Hayat is a pre-beta prototype designed around Lebanese Arabic and Arabizi. These educational notes are not a report of clinical outcomes.</p>
           <h2>Why It Matters</h2>
           <p>When mental health tools are designed without cultural specificity, they often fail to connect with the very people they are trying to help. Generic advice like "take a mental health day" doesn't resonate in a collapsing economy where survival is the daily goal.</p>
-          <h3>The Clinical Approach</h3>
+          <h3>Prototype Design</h3>
           <ul>
             <li><strong>Minimized Exposure:</strong> Reducing harm by gathering context instead of dispensing generic advice.</li>
             <li><strong>Pattern Recognition:</strong> Identifying longitudinal emotional patterns that users might miss.</li>
             <li><strong>Cultural Nuance:</strong> Understanding the weight of Lebanese Arabic idioms.</li>
           </ul>
           <blockquote>"True innovation in mental health tech isn't just about better algorithms; it's about deeper empathy encoded into those algorithms."</blockquote>
-          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a safer, more effective mental health companion for the Lebanese community.</p>
+          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a prototype for reflective conversations for the Lebanese community.</p>
         </>
       )
     },
@@ -283,17 +179,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead" dir="rtl">يستكشف هذا المقال التقاطعات بين علم النفس السريري وتكنولوجيا الذكاء الاصطناعي والمشهد الفريد للصحة النفسية في لبنان.</p>
           <h2 dir="rtl">فهم السياق</h2>
-          <p dir="rtl">نهجنا في 'ماي حياة' مختلف جذرياً. من خلال الاستفادة من الذكاء الاصطناعي المخصص والمدرب على بيانات سريرية مجهولة، يمكننا تقديم دعم سليم علاجياً ومتوافق ثقافياً.</p>
+          <p dir="rtl">ماي حياة نموذج تجريبي مبكر يركّز على اللهجة اللبنانية والعربيزي. هذه الملاحظات التثقيفية لا تعرض نتائج سريرية.</p>
           <h2 dir="rtl">لماذا هذا مهم</h2>
           <p dir="rtl">عندما يتم تصميم أدوات الصحة النفسية دون خصوصية ثقافية، فإنها تفشل في التواصل مع الأشخاص. النصائح مثل 'خذ يوم إجازة' لا تجد صدى في اقتصاد منهار حيث البقاء هو الهدف.</p>
-          <h3 dir="rtl">النهج السريري</h3>
+          <h3 dir="rtl">تصميم النموذج التجريبي</h3>
           <ul dir="rtl" className="text-right">
             <li><strong>تقليل التعرض للأذى:</strong> تقليل الضرر عن طريق جمع السياق بدلاً من نصائح عامة.</li>
             <li><strong>التعرف على الأنماط:</strong> تحديد الأنماط العاطفية التي قد يغفل عنها المستخدمون.</li>
             <li><strong>الفروق الثقافية:</strong> فهم ثقل المصطلحات باللغة العربية اللبنانية.</li>
           </ul>
           <blockquote dir="rtl">"الابتكار الحقيقي في تكنولوجيا الصحة النفسية لا يتعلق فقط بخوارزميات أفضل؛ بل بتعاطف أعمق."</blockquote>
-          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني رفيقاً أكثر أماناً وفعالية للمجتمع اللبناني.</p>
+          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني نموذجاً أولياً للمحادثات التأملية للمجتمع اللبناني.</p>
         </>
       )
     }
@@ -305,17 +201,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead">This article explores the deep intersections of clinical psychology, AI technology, and the unique mental health landscape of Lebanon.</p>
           <h2>Understanding the Context</h2>
-          <p>Our approach at My Hayat is fundamentally different. By leveraging purpose-built AI trained on anonymized clinical data, we can provide support that is both therapeutically sound and culturally resonant.</p>
+          <p>My Hayat is a pre-beta prototype designed around Lebanese Arabic and Arabizi. These educational notes are not a report of clinical outcomes.</p>
           <h2>Why It Matters</h2>
           <p>When mental health tools are designed without cultural specificity, they often fail to connect with the very people they are trying to help. Generic advice like "take a mental health day" doesn't resonate in a collapsing economy where survival is the daily goal.</p>
-          <h3>The Clinical Approach</h3>
+          <h3>Prototype Design</h3>
           <ul>
             <li><strong>Minimized Exposure:</strong> Reducing harm by gathering context instead of dispensing generic advice.</li>
             <li><strong>Pattern Recognition:</strong> Identifying longitudinal emotional patterns that users might miss.</li>
             <li><strong>Cultural Nuance:</strong> Understanding the weight of Lebanese Arabic idioms.</li>
           </ul>
           <blockquote>"True innovation in mental health tech isn't just about better algorithms; it's about deeper empathy encoded into those algorithms."</blockquote>
-          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a safer, more effective mental health companion for the Lebanese community.</p>
+          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a prototype for reflective conversations for the Lebanese community.</p>
         </>
       )
     },
@@ -325,17 +221,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead" dir="rtl">يستكشف هذا المقال التقاطعات بين علم النفس السريري وتكنولوجيا الذكاء الاصطناعي والمشهد الفريد للصحة النفسية في لبنان.</p>
           <h2 dir="rtl">فهم السياق</h2>
-          <p dir="rtl">نهجنا في 'ماي حياة' مختلف جذرياً. من خلال الاستفادة من الذكاء الاصطناعي المخصص والمدرب على بيانات سريرية مجهولة، يمكننا تقديم دعم سليم علاجياً ومتوافق ثقافياً.</p>
+          <p dir="rtl">ماي حياة نموذج تجريبي مبكر يركّز على اللهجة اللبنانية والعربيزي. هذه الملاحظات التثقيفية لا تعرض نتائج سريرية.</p>
           <h2 dir="rtl">لماذا هذا مهم</h2>
           <p dir="rtl">عندما يتم تصميم أدوات الصحة النفسية دون خصوصية ثقافية، فإنها تفشل في التواصل مع الأشخاص. النصائح مثل 'خذ يوم إجازة' لا تجد صدى في اقتصاد منهار حيث البقاء هو الهدف.</p>
-          <h3 dir="rtl">النهج السريري</h3>
+          <h3 dir="rtl">تصميم النموذج التجريبي</h3>
           <ul dir="rtl" className="text-right">
             <li><strong>تقليل التعرض للأذى:</strong> تقليل الضرر عن طريق جمع السياق بدلاً من نصائح عامة.</li>
             <li><strong>التعرف على الأنماط:</strong> تحديد الأنماط العاطفية التي قد يغفل عنها المستخدمون.</li>
             <li><strong>الفروق الثقافية:</strong> فهم ثقل المصطلحات باللغة العربية اللبنانية.</li>
           </ul>
           <blockquote dir="rtl">"الابتكار الحقيقي في تكنولوجيا الصحة النفسية لا يتعلق فقط بخوارزميات أفضل؛ بل بتعاطف أعمق."</blockquote>
-          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني رفيقاً أكثر أماناً وفعالية للمجتمع اللبناني.</p>
+          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني نموذجاً أولياً للمحادثات التأملية للمجتمع اللبناني.</p>
         </>
       )
     }
@@ -347,17 +243,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead">This article explores the deep intersections of clinical psychology, AI technology, and the unique mental health landscape of Lebanon.</p>
           <h2>Understanding the Context</h2>
-          <p>Our approach at My Hayat is fundamentally different. By leveraging purpose-built AI trained on anonymized clinical data, we can provide support that is both therapeutically sound and culturally resonant.</p>
+          <p>My Hayat is a pre-beta prototype designed around Lebanese Arabic and Arabizi. These educational notes are not a report of clinical outcomes.</p>
           <h2>Why It Matters</h2>
           <p>When mental health tools are designed without cultural specificity, they often fail to connect with the very people they are trying to help. Generic advice like "take a mental health day" doesn't resonate in a collapsing economy where survival is the daily goal.</p>
-          <h3>The Clinical Approach</h3>
+          <h3>Prototype Design</h3>
           <ul>
             <li><strong>Minimized Exposure:</strong> Reducing harm by gathering context instead of dispensing generic advice.</li>
             <li><strong>Pattern Recognition:</strong> Identifying longitudinal emotional patterns that users might miss.</li>
             <li><strong>Cultural Nuance:</strong> Understanding the weight of Lebanese Arabic idioms.</li>
           </ul>
           <blockquote>"True innovation in mental health tech isn't just about better algorithms; it's about deeper empathy encoded into those algorithms."</blockquote>
-          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a safer, more effective mental health companion for the Lebanese community.</p>
+          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a prototype for reflective conversations for the Lebanese community.</p>
         </>
       )
     },
@@ -367,17 +263,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead" dir="rtl">يستكشف هذا المقال التقاطعات بين علم النفس السريري وتكنولوجيا الذكاء الاصطناعي والمشهد الفريد للصحة النفسية في لبنان.</p>
           <h2 dir="rtl">فهم السياق</h2>
-          <p dir="rtl">نهجنا في 'ماي حياة' مختلف جذرياً. من خلال الاستفادة من الذكاء الاصطناعي المخصص والمدرب على بيانات سريرية مجهولة، يمكننا تقديم دعم سليم علاجياً ومتوافق ثقافياً.</p>
+          <p dir="rtl">ماي حياة نموذج تجريبي مبكر يركّز على اللهجة اللبنانية والعربيزي. هذه الملاحظات التثقيفية لا تعرض نتائج سريرية.</p>
           <h2 dir="rtl">لماذا هذا مهم</h2>
           <p dir="rtl">عندما يتم تصميم أدوات الصحة النفسية دون خصوصية ثقافية، فإنها تفشل في التواصل مع الأشخاص. النصائح مثل 'خذ يوم إجازة' لا تجد صدى في اقتصاد منهار حيث البقاء هو الهدف.</p>
-          <h3 dir="rtl">النهج السريري</h3>
+          <h3 dir="rtl">تصميم النموذج التجريبي</h3>
           <ul dir="rtl" className="text-right">
             <li><strong>تقليل التعرض للأذى:</strong> تقليل الضرر عن طريق جمع السياق بدلاً من نصائح عامة.</li>
             <li><strong>التعرف على الأنماط:</strong> تحديد الأنماط العاطفية التي قد يغفل عنها المستخدمون.</li>
             <li><strong>الفروق الثقافية:</strong> فهم ثقل المصطلحات باللغة العربية اللبنانية.</li>
           </ul>
           <blockquote dir="rtl">"الابتكار الحقيقي في تكنولوجيا الصحة النفسية لا يتعلق فقط بخوارزميات أفضل؛ بل بتعاطف أعمق."</blockquote>
-          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني رفيقاً أكثر أماناً وفعالية للمجتمع اللبناني.</p>
+          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني نموذجاً أولياً للمحادثات التأملية للمجتمع اللبناني.</p>
         </>
       )
     }
@@ -389,17 +285,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead">This article explores the deep intersections of clinical psychology, AI technology, and the unique mental health landscape of Lebanon.</p>
           <h2>Understanding the Context</h2>
-          <p>Our approach at My Hayat is fundamentally different. By leveraging purpose-built AI trained on anonymized clinical data, we can provide support that is both therapeutically sound and culturally resonant.</p>
+          <p>My Hayat is a pre-beta prototype designed around Lebanese Arabic and Arabizi. These educational notes are not a report of clinical outcomes.</p>
           <h2>Why It Matters</h2>
           <p>When mental health tools are designed without cultural specificity, they often fail to connect with the very people they are trying to help. Generic advice like "take a mental health day" doesn't resonate in a collapsing economy where survival is the daily goal.</p>
-          <h3>The Clinical Approach</h3>
+          <h3>Prototype Design</h3>
           <ul>
             <li><strong>Minimized Exposure:</strong> Reducing harm by gathering context instead of dispensing generic advice.</li>
             <li><strong>Pattern Recognition:</strong> Identifying longitudinal emotional patterns that users might miss.</li>
             <li><strong>Cultural Nuance:</strong> Understanding the weight of Lebanese Arabic idioms.</li>
           </ul>
           <blockquote>"True innovation in mental health tech isn't just about better algorithms; it's about deeper empathy encoded into those algorithms."</blockquote>
-          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a safer, more effective mental health companion for the Lebanese community.</p>
+          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a prototype for reflective conversations for the Lebanese community.</p>
         </>
       )
     },
@@ -409,17 +305,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead" dir="rtl">يستكشف هذا المقال التقاطعات بين علم النفس السريري وتكنولوجيا الذكاء الاصطناعي والمشهد الفريد للصحة النفسية في لبنان.</p>
           <h2 dir="rtl">فهم السياق</h2>
-          <p dir="rtl">نهجنا في 'ماي حياة' مختلف جذرياً. من خلال الاستفادة من الذكاء الاصطناعي المخصص والمدرب على بيانات سريرية مجهولة، يمكننا تقديم دعم سليم علاجياً ومتوافق ثقافياً.</p>
+          <p dir="rtl">ماي حياة نموذج تجريبي مبكر يركّز على اللهجة اللبنانية والعربيزي. هذه الملاحظات التثقيفية لا تعرض نتائج سريرية.</p>
           <h2 dir="rtl">لماذا هذا مهم</h2>
           <p dir="rtl">عندما يتم تصميم أدوات الصحة النفسية دون خصوصية ثقافية، فإنها تفشل في التواصل مع الأشخاص. النصائح مثل 'خذ يوم إجازة' لا تجد صدى في اقتصاد منهار حيث البقاء هو الهدف.</p>
-          <h3 dir="rtl">النهج السريري</h3>
+          <h3 dir="rtl">تصميم النموذج التجريبي</h3>
           <ul dir="rtl" className="text-right">
             <li><strong>تقليل التعرض للأذى:</strong> تقليل الضرر عن طريق جمع السياق بدلاً من نصائح عامة.</li>
             <li><strong>التعرف على الأنماط:</strong> تحديد الأنماط العاطفية التي قد يغفل عنها المستخدمون.</li>
             <li><strong>الفروق الثقافية:</strong> فهم ثقل المصطلحات باللغة العربية اللبنانية.</li>
           </ul>
           <blockquote dir="rtl">"الابتكار الحقيقي في تكنولوجيا الصحة النفسية لا يتعلق فقط بخوارزميات أفضل؛ بل بتعاطف أعمق."</blockquote>
-          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني رفيقاً أكثر أماناً وفعالية للمجتمع اللبناني.</p>
+          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني نموذجاً أولياً للمحادثات التأملية للمجتمع اللبناني.</p>
         </>
       )
     }
@@ -431,17 +327,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead">This article explores the deep intersections of clinical psychology, AI technology, and the unique mental health landscape of Lebanon.</p>
           <h2>Understanding the Context</h2>
-          <p>Our approach at My Hayat is fundamentally different. By leveraging purpose-built AI trained on anonymized clinical data, we can provide support that is both therapeutically sound and culturally resonant.</p>
+          <p>My Hayat is a pre-beta prototype designed around Lebanese Arabic and Arabizi. These educational notes are not a report of clinical outcomes.</p>
           <h2>Why It Matters</h2>
           <p>When mental health tools are designed without cultural specificity, they often fail to connect with the very people they are trying to help. Generic advice like "take a mental health day" doesn't resonate in a collapsing economy where survival is the daily goal.</p>
-          <h3>The Clinical Approach</h3>
+          <h3>Prototype Design</h3>
           <ul>
             <li><strong>Minimized Exposure:</strong> Reducing harm by gathering context instead of dispensing generic advice.</li>
             <li><strong>Pattern Recognition:</strong> Identifying longitudinal emotional patterns that users might miss.</li>
             <li><strong>Cultural Nuance:</strong> Understanding the weight of Lebanese Arabic idioms.</li>
           </ul>
           <blockquote>"True innovation in mental health tech isn't just about better algorithms; it's about deeper empathy encoded into those algorithms."</blockquote>
-          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a safer, more effective mental health companion for the Lebanese community.</p>
+          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a prototype for reflective conversations for the Lebanese community.</p>
         </>
       )
     },
@@ -451,17 +347,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead" dir="rtl">يستكشف هذا المقال التقاطعات بين علم النفس السريري وتكنولوجيا الذكاء الاصطناعي والمشهد الفريد للصحة النفسية في لبنان.</p>
           <h2 dir="rtl">فهم السياق</h2>
-          <p dir="rtl">نهجنا في 'ماي حياة' مختلف جذرياً. من خلال الاستفادة من الذكاء الاصطناعي المخصص والمدرب على بيانات سريرية مجهولة، يمكننا تقديم دعم سليم علاجياً ومتوافق ثقافياً.</p>
+          <p dir="rtl">ماي حياة نموذج تجريبي مبكر يركّز على اللهجة اللبنانية والعربيزي. هذه الملاحظات التثقيفية لا تعرض نتائج سريرية.</p>
           <h2 dir="rtl">لماذا هذا مهم</h2>
           <p dir="rtl">عندما يتم تصميم أدوات الصحة النفسية دون خصوصية ثقافية، فإنها تفشل في التواصل مع الأشخاص. النصائح مثل 'خذ يوم إجازة' لا تجد صدى في اقتصاد منهار حيث البقاء هو الهدف.</p>
-          <h3 dir="rtl">النهج السريري</h3>
+          <h3 dir="rtl">تصميم النموذج التجريبي</h3>
           <ul dir="rtl" className="text-right">
             <li><strong>تقليل التعرض للأذى:</strong> تقليل الضرر عن طريق جمع السياق بدلاً من نصائح عامة.</li>
             <li><strong>التعرف على الأنماط:</strong> تحديد الأنماط العاطفية التي قد يغفل عنها المستخدمون.</li>
             <li><strong>الفروق الثقافية:</strong> فهم ثقل المصطلحات باللغة العربية اللبنانية.</li>
           </ul>
           <blockquote dir="rtl">"الابتكار الحقيقي في تكنولوجيا الصحة النفسية لا يتعلق فقط بخوارزميات أفضل؛ بل بتعاطف أعمق."</blockquote>
-          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني رفيقاً أكثر أماناً وفعالية للمجتمع اللبناني.</p>
+          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني نموذجاً أولياً للمحادثات التأملية للمجتمع اللبناني.</p>
         </>
       )
     }
@@ -473,17 +369,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead">This article explores the deep intersections of clinical psychology, AI technology, and the unique mental health landscape of Lebanon.</p>
           <h2>Understanding the Context</h2>
-          <p>Our approach at My Hayat is fundamentally different. By leveraging purpose-built AI trained on anonymized clinical data, we can provide support that is both therapeutically sound and culturally resonant.</p>
+          <p>My Hayat is a pre-beta prototype designed around Lebanese Arabic and Arabizi. These educational notes are not a report of clinical outcomes.</p>
           <h2>Why It Matters</h2>
           <p>When mental health tools are designed without cultural specificity, they often fail to connect with the very people they are trying to help. Generic advice like "take a mental health day" doesn't resonate in a collapsing economy where survival is the daily goal.</p>
-          <h3>The Clinical Approach</h3>
+          <h3>Prototype Design</h3>
           <ul>
             <li><strong>Minimized Exposure:</strong> Reducing harm by gathering context instead of dispensing generic advice.</li>
             <li><strong>Pattern Recognition:</strong> Identifying longitudinal emotional patterns that users might miss.</li>
             <li><strong>Cultural Nuance:</strong> Understanding the weight of Lebanese Arabic idioms.</li>
           </ul>
           <blockquote>"True innovation in mental health tech isn't just about better algorithms; it's about deeper empathy encoded into those algorithms."</blockquote>
-          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a safer, more effective mental health companion for the Lebanese community.</p>
+          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a prototype for reflective conversations for the Lebanese community.</p>
         </>
       )
     },
@@ -493,17 +389,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead" dir="rtl">يستكشف هذا المقال التقاطعات بين علم النفس السريري وتكنولوجيا الذكاء الاصطناعي والمشهد الفريد للصحة النفسية في لبنان.</p>
           <h2 dir="rtl">فهم السياق</h2>
-          <p dir="rtl">نهجنا في 'ماي حياة' مختلف جذرياً. من خلال الاستفادة من الذكاء الاصطناعي المخصص والمدرب على بيانات سريرية مجهولة، يمكننا تقديم دعم سليم علاجياً ومتوافق ثقافياً.</p>
+          <p dir="rtl">ماي حياة نموذج تجريبي مبكر يركّز على اللهجة اللبنانية والعربيزي. هذه الملاحظات التثقيفية لا تعرض نتائج سريرية.</p>
           <h2 dir="rtl">لماذا هذا مهم</h2>
           <p dir="rtl">عندما يتم تصميم أدوات الصحة النفسية دون خصوصية ثقافية، فإنها تفشل في التواصل مع الأشخاص. النصائح مثل 'خذ يوم إجازة' لا تجد صدى في اقتصاد منهار حيث البقاء هو الهدف.</p>
-          <h3 dir="rtl">النهج السريري</h3>
+          <h3 dir="rtl">تصميم النموذج التجريبي</h3>
           <ul dir="rtl" className="text-right">
             <li><strong>تقليل التعرض للأذى:</strong> تقليل الضرر عن طريق جمع السياق بدلاً من نصائح عامة.</li>
             <li><strong>التعرف على الأنماط:</strong> تحديد الأنماط العاطفية التي قد يغفل عنها المستخدمون.</li>
             <li><strong>الفروق الثقافية:</strong> فهم ثقل المصطلحات باللغة العربية اللبنانية.</li>
           </ul>
           <blockquote dir="rtl">"الابتكار الحقيقي في تكنولوجيا الصحة النفسية لا يتعلق فقط بخوارزميات أفضل؛ بل بتعاطف أعمق."</blockquote>
-          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني رفيقاً أكثر أماناً وفعالية للمجتمع اللبناني.</p>
+          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني نموذجاً أولياً للمحادثات التأملية للمجتمع اللبناني.</p>
         </>
       )
     }
@@ -515,17 +411,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead">This article explores the deep intersections of clinical psychology, AI technology, and the unique mental health landscape of Lebanon.</p>
           <h2>Understanding the Context</h2>
-          <p>Our approach at My Hayat is fundamentally different. By leveraging purpose-built AI trained on anonymized clinical data, we can provide support that is both therapeutically sound and culturally resonant.</p>
+          <p>My Hayat is a pre-beta prototype designed around Lebanese Arabic and Arabizi. These educational notes are not a report of clinical outcomes.</p>
           <h2>Why It Matters</h2>
           <p>When mental health tools are designed without cultural specificity, they often fail to connect with the very people they are trying to help. Generic advice like "take a mental health day" doesn't resonate in a collapsing economy where survival is the daily goal.</p>
-          <h3>The Clinical Approach</h3>
+          <h3>Prototype Design</h3>
           <ul>
             <li><strong>Minimized Exposure:</strong> Reducing harm by gathering context instead of dispensing generic advice.</li>
             <li><strong>Pattern Recognition:</strong> Identifying longitudinal emotional patterns that users might miss.</li>
             <li><strong>Cultural Nuance:</strong> Understanding the weight of Lebanese Arabic idioms.</li>
           </ul>
           <blockquote>"True innovation in mental health tech isn't just about better algorithms; it's about deeper empathy encoded into those algorithms."</blockquote>
-          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a safer, more effective mental health companion for the Lebanese community.</p>
+          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a prototype for reflective conversations for the Lebanese community.</p>
         </>
       )
     },
@@ -535,17 +431,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead" dir="rtl">يستكشف هذا المقال التقاطعات بين علم النفس السريري وتكنولوجيا الذكاء الاصطناعي والمشهد الفريد للصحة النفسية في لبنان.</p>
           <h2 dir="rtl">فهم السياق</h2>
-          <p dir="rtl">نهجنا في 'ماي حياة' مختلف جذرياً. من خلال الاستفادة من الذكاء الاصطناعي المخصص والمدرب على بيانات سريرية مجهولة، يمكننا تقديم دعم سليم علاجياً ومتوافق ثقافياً.</p>
+          <p dir="rtl">ماي حياة نموذج تجريبي مبكر يركّز على اللهجة اللبنانية والعربيزي. هذه الملاحظات التثقيفية لا تعرض نتائج سريرية.</p>
           <h2 dir="rtl">لماذا هذا مهم</h2>
           <p dir="rtl">عندما يتم تصميم أدوات الصحة النفسية دون خصوصية ثقافية، فإنها تفشل في التواصل مع الأشخاص. النصائح مثل 'خذ يوم إجازة' لا تجد صدى في اقتصاد منهار حيث البقاء هو الهدف.</p>
-          <h3 dir="rtl">النهج السريري</h3>
+          <h3 dir="rtl">تصميم النموذج التجريبي</h3>
           <ul dir="rtl" className="text-right">
             <li><strong>تقليل التعرض للأذى:</strong> تقليل الضرر عن طريق جمع السياق بدلاً من نصائح عامة.</li>
             <li><strong>التعرف على الأنماط:</strong> تحديد الأنماط العاطفية التي قد يغفل عنها المستخدمون.</li>
             <li><strong>الفروق الثقافية:</strong> فهم ثقل المصطلحات باللغة العربية اللبنانية.</li>
           </ul>
           <blockquote dir="rtl">"الابتكار الحقيقي في تكنولوجيا الصحة النفسية لا يتعلق فقط بخوارزميات أفضل؛ بل بتعاطف أعمق."</blockquote>
-          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني رفيقاً أكثر أماناً وفعالية للمجتمع اللبناني.</p>
+          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني نموذجاً أولياً للمحادثات التأملية للمجتمع اللبناني.</p>
         </>
       )
     }
@@ -557,17 +453,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead">This article explores the deep intersections of clinical psychology, AI technology, and the unique mental health landscape of Lebanon.</p>
           <h2>Understanding the Context</h2>
-          <p>Our approach at My Hayat is fundamentally different. By leveraging purpose-built AI trained on anonymized clinical data, we can provide support that is both therapeutically sound and culturally resonant.</p>
+          <p>My Hayat is a pre-beta prototype designed around Lebanese Arabic and Arabizi. These educational notes are not a report of clinical outcomes.</p>
           <h2>Why It Matters</h2>
           <p>When mental health tools are designed without cultural specificity, they often fail to connect with the very people they are trying to help. Generic advice like "take a mental health day" doesn't resonate in a collapsing economy where survival is the daily goal.</p>
-          <h3>The Clinical Approach</h3>
+          <h3>Prototype Design</h3>
           <ul>
             <li><strong>Minimized Exposure:</strong> Reducing harm by gathering context instead of dispensing generic advice.</li>
             <li><strong>Pattern Recognition:</strong> Identifying longitudinal emotional patterns that users might miss.</li>
             <li><strong>Cultural Nuance:</strong> Understanding the weight of Lebanese Arabic idioms.</li>
           </ul>
           <blockquote>"True innovation in mental health tech isn't just about better algorithms; it's about deeper empathy encoded into those algorithms."</blockquote>
-          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a safer, more effective mental health companion for the Lebanese community.</p>
+          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a prototype for reflective conversations for the Lebanese community.</p>
         </>
       )
     },
@@ -577,17 +473,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead" dir="rtl">يستكشف هذا المقال التقاطعات بين علم النفس السريري وتكنولوجيا الذكاء الاصطناعي والمشهد الفريد للصحة النفسية في لبنان.</p>
           <h2 dir="rtl">فهم السياق</h2>
-          <p dir="rtl">نهجنا في 'ماي حياة' مختلف جذرياً. من خلال الاستفادة من الذكاء الاصطناعي المخصص والمدرب على بيانات سريرية مجهولة، يمكننا تقديم دعم سليم علاجياً ومتوافق ثقافياً.</p>
+          <p dir="rtl">ماي حياة نموذج تجريبي مبكر يركّز على اللهجة اللبنانية والعربيزي. هذه الملاحظات التثقيفية لا تعرض نتائج سريرية.</p>
           <h2 dir="rtl">لماذا هذا مهم</h2>
           <p dir="rtl">عندما يتم تصميم أدوات الصحة النفسية دون خصوصية ثقافية، فإنها تفشل في التواصل مع الأشخاص. النصائح مثل 'خذ يوم إجازة' لا تجد صدى في اقتصاد منهار حيث البقاء هو الهدف.</p>
-          <h3 dir="rtl">النهج السريري</h3>
+          <h3 dir="rtl">تصميم النموذج التجريبي</h3>
           <ul dir="rtl" className="text-right">
             <li><strong>تقليل التعرض للأذى:</strong> تقليل الضرر عن طريق جمع السياق بدلاً من نصائح عامة.</li>
             <li><strong>التعرف على الأنماط:</strong> تحديد الأنماط العاطفية التي قد يغفل عنها المستخدمون.</li>
             <li><strong>الفروق الثقافية:</strong> فهم ثقل المصطلحات باللغة العربية اللبنانية.</li>
           </ul>
           <blockquote dir="rtl">"الابتكار الحقيقي في تكنولوجيا الصحة النفسية لا يتعلق فقط بخوارزميات أفضل؛ بل بتعاطف أعمق."</blockquote>
-          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني رفيقاً أكثر أماناً وفعالية للمجتمع اللبناني.</p>
+          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني نموذجاً أولياً للمحادثات التأملية للمجتمع اللبناني.</p>
         </>
       )
     }
@@ -599,17 +495,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead">This article explores the deep intersections of clinical psychology, AI technology, and the unique mental health landscape of Lebanon.</p>
           <h2>Understanding the Context</h2>
-          <p>Our approach at My Hayat is fundamentally different. By leveraging purpose-built AI trained on anonymized clinical data, we can provide support that is both therapeutically sound and culturally resonant.</p>
+          <p>My Hayat is a pre-beta prototype designed around Lebanese Arabic and Arabizi. These educational notes are not a report of clinical outcomes.</p>
           <h2>Why It Matters</h2>
           <p>When mental health tools are designed without cultural specificity, they often fail to connect with the very people they are trying to help. Generic advice like "take a mental health day" doesn't resonate in a collapsing economy where survival is the daily goal.</p>
-          <h3>The Clinical Approach</h3>
+          <h3>Prototype Design</h3>
           <ul>
             <li><strong>Minimized Exposure:</strong> Reducing harm by gathering context instead of dispensing generic advice.</li>
             <li><strong>Pattern Recognition:</strong> Identifying longitudinal emotional patterns that users might miss.</li>
             <li><strong>Cultural Nuance:</strong> Understanding the weight of Lebanese Arabic idioms.</li>
           </ul>
           <blockquote>"True innovation in mental health tech isn't just about better algorithms; it's about deeper empathy encoded into those algorithms."</blockquote>
-          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a safer, more effective mental health companion for the Lebanese community.</p>
+          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a prototype for reflective conversations for the Lebanese community.</p>
         </>
       )
     },
@@ -619,17 +515,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead" dir="rtl">يستكشف هذا المقال التقاطعات بين علم النفس السريري وتكنولوجيا الذكاء الاصطناعي والمشهد الفريد للصحة النفسية في لبنان.</p>
           <h2 dir="rtl">فهم السياق</h2>
-          <p dir="rtl">نهجنا في 'ماي حياة' مختلف جذرياً. من خلال الاستفادة من الذكاء الاصطناعي المخصص والمدرب على بيانات سريرية مجهولة، يمكننا تقديم دعم سليم علاجياً ومتوافق ثقافياً.</p>
+          <p dir="rtl">ماي حياة نموذج تجريبي مبكر يركّز على اللهجة اللبنانية والعربيزي. هذه الملاحظات التثقيفية لا تعرض نتائج سريرية.</p>
           <h2 dir="rtl">لماذا هذا مهم</h2>
           <p dir="rtl">عندما يتم تصميم أدوات الصحة النفسية دون خصوصية ثقافية، فإنها تفشل في التواصل مع الأشخاص. النصائح مثل 'خذ يوم إجازة' لا تجد صدى في اقتصاد منهار حيث البقاء هو الهدف.</p>
-          <h3 dir="rtl">النهج السريري</h3>
+          <h3 dir="rtl">تصميم النموذج التجريبي</h3>
           <ul dir="rtl" className="text-right">
             <li><strong>تقليل التعرض للأذى:</strong> تقليل الضرر عن طريق جمع السياق بدلاً من نصائح عامة.</li>
             <li><strong>التعرف على الأنماط:</strong> تحديد الأنماط العاطفية التي قد يغفل عنها المستخدمون.</li>
             <li><strong>الفروق الثقافية:</strong> فهم ثقل المصطلحات باللغة العربية اللبنانية.</li>
           </ul>
           <blockquote dir="rtl">"الابتكار الحقيقي في تكنولوجيا الصحة النفسية لا يتعلق فقط بخوارزميات أفضل؛ بل بتعاطف أعمق."</blockquote>
-          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني رفيقاً أكثر أماناً وفعالية للمجتمع اللبناني.</p>
+          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني نموذجاً أولياً للمحادثات التأملية للمجتمع اللبناني.</p>
         </>
       )
     }
@@ -641,17 +537,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead">This article explores the deep intersections of clinical psychology, AI technology, and the unique mental health landscape of Lebanon.</p>
           <h2>Understanding the Context</h2>
-          <p>Our approach at My Hayat is fundamentally different. By leveraging purpose-built AI trained on anonymized clinical data, we can provide support that is both therapeutically sound and culturally resonant.</p>
+          <p>My Hayat is a pre-beta prototype designed around Lebanese Arabic and Arabizi. These educational notes are not a report of clinical outcomes.</p>
           <h2>Why It Matters</h2>
           <p>When mental health tools are designed without cultural specificity, they often fail to connect with the very people they are trying to help. Generic advice like "take a mental health day" doesn't resonate in a collapsing economy where survival is the daily goal.</p>
-          <h3>The Clinical Approach</h3>
+          <h3>Prototype Design</h3>
           <ul>
             <li><strong>Minimized Exposure:</strong> Reducing harm by gathering context instead of dispensing generic advice.</li>
             <li><strong>Pattern Recognition:</strong> Identifying longitudinal emotional patterns that users might miss.</li>
             <li><strong>Cultural Nuance:</strong> Understanding the weight of Lebanese Arabic idioms.</li>
           </ul>
           <blockquote>"True innovation in mental health tech isn't just about better algorithms; it's about deeper empathy encoded into those algorithms."</blockquote>
-          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a safer, more effective mental health companion for the Lebanese community.</p>
+          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a prototype for reflective conversations for the Lebanese community.</p>
         </>
       )
     },
@@ -661,17 +557,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead" dir="rtl">يستكشف هذا المقال التقاطعات بين علم النفس السريري وتكنولوجيا الذكاء الاصطناعي والمشهد الفريد للصحة النفسية في لبنان.</p>
           <h2 dir="rtl">فهم السياق</h2>
-          <p dir="rtl">نهجنا في 'ماي حياة' مختلف جذرياً. من خلال الاستفادة من الذكاء الاصطناعي المخصص والمدرب على بيانات سريرية مجهولة، يمكننا تقديم دعم سليم علاجياً ومتوافق ثقافياً.</p>
+          <p dir="rtl">ماي حياة نموذج تجريبي مبكر يركّز على اللهجة اللبنانية والعربيزي. هذه الملاحظات التثقيفية لا تعرض نتائج سريرية.</p>
           <h2 dir="rtl">لماذا هذا مهم</h2>
           <p dir="rtl">عندما يتم تصميم أدوات الصحة النفسية دون خصوصية ثقافية، فإنها تفشل في التواصل مع الأشخاص. النصائح مثل 'خذ يوم إجازة' لا تجد صدى في اقتصاد منهار حيث البقاء هو الهدف.</p>
-          <h3 dir="rtl">النهج السريري</h3>
+          <h3 dir="rtl">تصميم النموذج التجريبي</h3>
           <ul dir="rtl" className="text-right">
             <li><strong>تقليل التعرض للأذى:</strong> تقليل الضرر عن طريق جمع السياق بدلاً من نصائح عامة.</li>
             <li><strong>التعرف على الأنماط:</strong> تحديد الأنماط العاطفية التي قد يغفل عنها المستخدمون.</li>
             <li><strong>الفروق الثقافية:</strong> فهم ثقل المصطلحات باللغة العربية اللبنانية.</li>
           </ul>
           <blockquote dir="rtl">"الابتكار الحقيقي في تكنولوجيا الصحة النفسية لا يتعلق فقط بخوارزميات أفضل؛ بل بتعاطف أعمق."</blockquote>
-          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني رفيقاً أكثر أماناً وفعالية للمجتمع اللبناني.</p>
+          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني نموذجاً أولياً للمحادثات التأملية للمجتمع اللبناني.</p>
         </>
       )
     }
@@ -683,17 +579,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead">This article explores the deep intersections of clinical psychology, AI technology, and the unique mental health landscape of Lebanon.</p>
           <h2>Understanding the Context</h2>
-          <p>Our approach at My Hayat is fundamentally different. By leveraging purpose-built AI trained on anonymized clinical data, we can provide support that is both therapeutically sound and culturally resonant.</p>
+          <p>My Hayat is a pre-beta prototype designed around Lebanese Arabic and Arabizi. These educational notes are not a report of clinical outcomes.</p>
           <h2>Why It Matters</h2>
           <p>When mental health tools are designed without cultural specificity, they often fail to connect with the very people they are trying to help. Generic advice like "take a mental health day" doesn't resonate in a collapsing economy where survival is the daily goal.</p>
-          <h3>The Clinical Approach</h3>
+          <h3>Prototype Design</h3>
           <ul>
             <li><strong>Minimized Exposure:</strong> Reducing harm by gathering context instead of dispensing generic advice.</li>
             <li><strong>Pattern Recognition:</strong> Identifying longitudinal emotional patterns that users might miss.</li>
             <li><strong>Cultural Nuance:</strong> Understanding the weight of Lebanese Arabic idioms.</li>
           </ul>
           <blockquote>"True innovation in mental health tech isn't just about better algorithms; it's about deeper empathy encoded into those algorithms."</blockquote>
-          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a safer, more effective mental health companion for the Lebanese community.</p>
+          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a prototype for reflective conversations for the Lebanese community.</p>
         </>
       )
     },
@@ -703,17 +599,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead" dir="rtl">يستكشف هذا المقال التقاطعات بين علم النفس السريري وتكنولوجيا الذكاء الاصطناعي والمشهد الفريد للصحة النفسية في لبنان.</p>
           <h2 dir="rtl">فهم السياق</h2>
-          <p dir="rtl">نهجنا في 'ماي حياة' مختلف جذرياً. من خلال الاستفادة من الذكاء الاصطناعي المخصص والمدرب على بيانات سريرية مجهولة، يمكننا تقديم دعم سليم علاجياً ومتوافق ثقافياً.</p>
+          <p dir="rtl">ماي حياة نموذج تجريبي مبكر يركّز على اللهجة اللبنانية والعربيزي. هذه الملاحظات التثقيفية لا تعرض نتائج سريرية.</p>
           <h2 dir="rtl">لماذا هذا مهم</h2>
           <p dir="rtl">عندما يتم تصميم أدوات الصحة النفسية دون خصوصية ثقافية، فإنها تفشل في التواصل مع الأشخاص. النصائح مثل 'خذ يوم إجازة' لا تجد صدى في اقتصاد منهار حيث البقاء هو الهدف.</p>
-          <h3 dir="rtl">النهج السريري</h3>
+          <h3 dir="rtl">تصميم النموذج التجريبي</h3>
           <ul dir="rtl" className="text-right">
             <li><strong>تقليل التعرض للأذى:</strong> تقليل الضرر عن طريق جمع السياق بدلاً من نصائح عامة.</li>
             <li><strong>التعرف على الأنماط:</strong> تحديد الأنماط العاطفية التي قد يغفل عنها المستخدمون.</li>
             <li><strong>الفروق الثقافية:</strong> فهم ثقل المصطلحات باللغة العربية اللبنانية.</li>
           </ul>
           <blockquote dir="rtl">"الابتكار الحقيقي في تكنولوجيا الصحة النفسية لا يتعلق فقط بخوارزميات أفضل؛ بل بتعاطف أعمق."</blockquote>
-          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني رفيقاً أكثر أماناً وفعالية للمجتمع اللبناني.</p>
+          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني نموذجاً أولياً للمحادثات التأملية للمجتمع اللبناني.</p>
         </>
       )
     }
@@ -725,17 +621,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead">This article explores the deep intersections of clinical psychology, AI technology, and the unique mental health landscape of Lebanon.</p>
           <h2>Understanding the Context</h2>
-          <p>Our approach at My Hayat is fundamentally different. By leveraging purpose-built AI trained on anonymized clinical data, we can provide support that is both therapeutically sound and culturally resonant.</p>
+          <p>My Hayat is a pre-beta prototype designed around Lebanese Arabic and Arabizi. These educational notes are not a report of clinical outcomes.</p>
           <h2>Why It Matters</h2>
           <p>When mental health tools are designed without cultural specificity, they often fail to connect with the very people they are trying to help. Generic advice like "take a mental health day" doesn't resonate in a collapsing economy where survival is the daily goal.</p>
-          <h3>The Clinical Approach</h3>
+          <h3>Prototype Design</h3>
           <ul>
             <li><strong>Minimized Exposure:</strong> Reducing harm by gathering context instead of dispensing generic advice.</li>
             <li><strong>Pattern Recognition:</strong> Identifying longitudinal emotional patterns that users might miss.</li>
             <li><strong>Cultural Nuance:</strong> Understanding the weight of Lebanese Arabic idioms.</li>
           </ul>
           <blockquote>"True innovation in mental health tech isn't just about better algorithms; it's about deeper empathy encoded into those algorithms."</blockquote>
-          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a safer, more effective mental health companion for the Lebanese community.</p>
+          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a prototype for reflective conversations for the Lebanese community.</p>
         </>
       )
     },
@@ -745,17 +641,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead" dir="rtl">يستكشف هذا المقال التقاطعات بين علم النفس السريري وتكنولوجيا الذكاء الاصطناعي والمشهد الفريد للصحة النفسية في لبنان.</p>
           <h2 dir="rtl">فهم السياق</h2>
-          <p dir="rtl">نهجنا في 'ماي حياة' مختلف جذرياً. من خلال الاستفادة من الذكاء الاصطناعي المخصص والمدرب على بيانات سريرية مجهولة، يمكننا تقديم دعم سليم علاجياً ومتوافق ثقافياً.</p>
+          <p dir="rtl">ماي حياة نموذج تجريبي مبكر يركّز على اللهجة اللبنانية والعربيزي. هذه الملاحظات التثقيفية لا تعرض نتائج سريرية.</p>
           <h2 dir="rtl">لماذا هذا مهم</h2>
           <p dir="rtl">عندما يتم تصميم أدوات الصحة النفسية دون خصوصية ثقافية، فإنها تفشل في التواصل مع الأشخاص. النصائح مثل 'خذ يوم إجازة' لا تجد صدى في اقتصاد منهار حيث البقاء هو الهدف.</p>
-          <h3 dir="rtl">النهج السريري</h3>
+          <h3 dir="rtl">تصميم النموذج التجريبي</h3>
           <ul dir="rtl" className="text-right">
             <li><strong>تقليل التعرض للأذى:</strong> تقليل الضرر عن طريق جمع السياق بدلاً من نصائح عامة.</li>
             <li><strong>التعرف على الأنماط:</strong> تحديد الأنماط العاطفية التي قد يغفل عنها المستخدمون.</li>
             <li><strong>الفروق الثقافية:</strong> فهم ثقل المصطلحات باللغة العربية اللبنانية.</li>
           </ul>
           <blockquote dir="rtl">"الابتكار الحقيقي في تكنولوجيا الصحة النفسية لا يتعلق فقط بخوارزميات أفضل؛ بل بتعاطف أعمق."</blockquote>
-          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني رفيقاً أكثر أماناً وفعالية للمجتمع اللبناني.</p>
+          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني نموذجاً أولياً للمحادثات التأملية للمجتمع اللبناني.</p>
         </>
       )
     }
@@ -767,17 +663,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead">This article explores the deep intersections of clinical psychology, AI technology, and the unique mental health landscape of Lebanon.</p>
           <h2>Understanding the Context</h2>
-          <p>Our approach at My Hayat is fundamentally different. By leveraging purpose-built AI trained on anonymized clinical data, we can provide support that is both therapeutically sound and culturally resonant.</p>
+          <p>My Hayat is a pre-beta prototype designed around Lebanese Arabic and Arabizi. These educational notes are not a report of clinical outcomes.</p>
           <h2>Why It Matters</h2>
           <p>When mental health tools are designed without cultural specificity, they often fail to connect with the very people they are trying to help. Generic advice like "take a mental health day" doesn't resonate in a collapsing economy where survival is the daily goal.</p>
-          <h3>The Clinical Approach</h3>
+          <h3>Prototype Design</h3>
           <ul>
             <li><strong>Minimized Exposure:</strong> Reducing harm by gathering context instead of dispensing generic advice.</li>
             <li><strong>Pattern Recognition:</strong> Identifying longitudinal emotional patterns that users might miss.</li>
             <li><strong>Cultural Nuance:</strong> Understanding the weight of Lebanese Arabic idioms.</li>
           </ul>
           <blockquote>"True innovation in mental health tech isn't just about better algorithms; it's about deeper empathy encoded into those algorithms."</blockquote>
-          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a safer, more effective mental health companion for the Lebanese community.</p>
+          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a prototype for reflective conversations for the Lebanese community.</p>
         </>
       )
     },
@@ -787,17 +683,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead" dir="rtl">يستكشف هذا المقال التقاطعات بين علم النفس السريري وتكنولوجيا الذكاء الاصطناعي والمشهد الفريد للصحة النفسية في لبنان.</p>
           <h2 dir="rtl">فهم السياق</h2>
-          <p dir="rtl">نهجنا في 'ماي حياة' مختلف جذرياً. من خلال الاستفادة من الذكاء الاصطناعي المخصص والمدرب على بيانات سريرية مجهولة، يمكننا تقديم دعم سليم علاجياً ومتوافق ثقافياً.</p>
+          <p dir="rtl">ماي حياة نموذج تجريبي مبكر يركّز على اللهجة اللبنانية والعربيزي. هذه الملاحظات التثقيفية لا تعرض نتائج سريرية.</p>
           <h2 dir="rtl">لماذا هذا مهم</h2>
           <p dir="rtl">عندما يتم تصميم أدوات الصحة النفسية دون خصوصية ثقافية، فإنها تفشل في التواصل مع الأشخاص. النصائح مثل 'خذ يوم إجازة' لا تجد صدى في اقتصاد منهار حيث البقاء هو الهدف.</p>
-          <h3 dir="rtl">النهج السريري</h3>
+          <h3 dir="rtl">تصميم النموذج التجريبي</h3>
           <ul dir="rtl" className="text-right">
             <li><strong>تقليل التعرض للأذى:</strong> تقليل الضرر عن طريق جمع السياق بدلاً من نصائح عامة.</li>
             <li><strong>التعرف على الأنماط:</strong> تحديد الأنماط العاطفية التي قد يغفل عنها المستخدمون.</li>
             <li><strong>الفروق الثقافية:</strong> فهم ثقل المصطلحات باللغة العربية اللبنانية.</li>
           </ul>
           <blockquote dir="rtl">"الابتكار الحقيقي في تكنولوجيا الصحة النفسية لا يتعلق فقط بخوارزميات أفضل؛ بل بتعاطف أعمق."</blockquote>
-          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني رفيقاً أكثر أماناً وفعالية للمجتمع اللبناني.</p>
+          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني نموذجاً أولياً للمحادثات التأملية للمجتمع اللبناني.</p>
         </>
       )
     }
@@ -809,17 +705,17 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead">This article explores the deep intersections of clinical psychology, AI technology, and the unique mental health landscape of Lebanon.</p>
           <h2>Understanding the Context</h2>
-          <p>Our approach at My Hayat is fundamentally different. By leveraging purpose-built AI trained on anonymized clinical data, we can provide support that is both therapeutically sound and culturally resonant.</p>
+          <p>My Hayat is a pre-beta prototype designed around Lebanese Arabic and Arabizi. These educational notes are not a report of clinical outcomes.</p>
           <h2>Why It Matters</h2>
           <p>When mental health tools are designed without cultural specificity, they often fail to connect with the very people they are trying to help. Generic advice like "take a mental health day" doesn't resonate in a collapsing economy where survival is the daily goal.</p>
-          <h3>The Clinical Approach</h3>
+          <h3>Prototype Design</h3>
           <ul>
             <li><strong>Minimized Exposure:</strong> Reducing harm by gathering context instead of dispensing generic advice.</li>
             <li><strong>Pattern Recognition:</strong> Identifying longitudinal emotional patterns that users might miss.</li>
             <li><strong>Cultural Nuance:</strong> Understanding the weight of Lebanese Arabic idioms.</li>
           </ul>
           <blockquote>"True innovation in mental health tech isn't just about better algorithms; it's about deeper empathy encoded into those algorithms."</blockquote>
-          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a safer, more effective mental health companion for the Lebanese community.</p>
+          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a prototype for reflective conversations for the Lebanese community.</p>
         </>
       )
     },
@@ -829,22 +725,23 @@ export const ARTICLES: Record<string, {
         <>
           <p className="lead" dir="rtl">يستكشف هذا المقال التقاطعات بين علم النفس السريري وتكنولوجيا الذكاء الاصطناعي والمشهد الفريد للصحة النفسية في لبنان.</p>
           <h2 dir="rtl">فهم السياق</h2>
-          <p dir="rtl">نهجنا في 'ماي حياة' مختلف جذرياً. من خلال الاستفادة من الذكاء الاصطناعي المخصص والمدرب على بيانات سريرية مجهولة، يمكننا تقديم دعم سليم علاجياً ومتوافق ثقافياً.</p>
+          <p dir="rtl">ماي حياة نموذج تجريبي مبكر يركّز على اللهجة اللبنانية والعربيزي. هذه الملاحظات التثقيفية لا تعرض نتائج سريرية.</p>
           <h2 dir="rtl">لماذا هذا مهم</h2>
           <p dir="rtl">عندما يتم تصميم أدوات الصحة النفسية دون خصوصية ثقافية، فإنها تفشل في التواصل مع الأشخاص. النصائح مثل 'خذ يوم إجازة' لا تجد صدى في اقتصاد منهار حيث البقاء هو الهدف.</p>
-          <h3 dir="rtl">النهج السريري</h3>
+          <h3 dir="rtl">تصميم النموذج التجريبي</h3>
           <ul dir="rtl" className="text-right">
             <li><strong>تقليل التعرض للأذى:</strong> تقليل الضرر عن طريق جمع السياق بدلاً من نصائح عامة.</li>
             <li><strong>التعرف على الأنماط:</strong> تحديد الأنماط العاطفية التي قد يغفل عنها المستخدمون.</li>
             <li><strong>الفروق الثقافية:</strong> فهم ثقل المصطلحات باللغة العربية اللبنانية.</li>
           </ul>
           <blockquote dir="rtl">"الابتكار الحقيقي في تكنولوجيا الصحة النفسية لا يتعلق فقط بخوارزميات أفضل؛ بل بتعاطف أعمق."</blockquote>
-          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني رفيقاً أكثر أماناً وفعالية للمجتمع اللبناني.</p>
+          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني نموذجاً أولياً للمحادثات التأملية للمجتمع اللبناني.</p>
         </>
       )
     }
   },
   "aya-story": {
+    kind: "illustrative-story",
     en: {
       title: "Aya Story",
       body: (
@@ -885,6 +782,7 @@ export const ARTICLES: Record<string, {
     }
   },
   "rami-story": {
+    kind: "illustrative-story",
     en: {
       title: "Rami Story",
       body: (
@@ -925,6 +823,7 @@ export const ARTICLES: Record<string, {
     }
   },
   "um-ali-story": {
+    kind: "illustrative-story",
     en: {
       title: "Um Ali Story",
       body: (
@@ -965,6 +864,7 @@ export const ARTICLES: Record<string, {
     }
   },
   "samar-story": {
+    kind: "illustrative-story",
     en: {
       title: "Samar Story",
       body: (
@@ -1005,6 +905,7 @@ export const ARTICLES: Record<string, {
     }
   },
   "michel-story": {
+    kind: "illustrative-story",
     en: {
       title: "Michel Story",
       body: (
@@ -1045,214 +946,109 @@ export const ARTICLES: Record<string, {
     }
   },
   "how-we-train": {
+    kind: "design-note",
     en: {
-      title: "How We Train",
+      title: "How We Design the My Hayat Prototype",
       body: (
         <>
-          <p className="lead">This article explores the deep intersections of clinical psychology, AI technology, and the unique mental health landscape of Lebanon.</p>
-          <h2>Understanding the Context</h2>
-          <p>Our approach at My Hayat is fundamentally different. By leveraging purpose-built AI trained on anonymized clinical data, we can provide support that is both therapeutically sound and culturally resonant.</p>
-          <h2>Why It Matters</h2>
-          <p>When mental health tools are designed without cultural specificity, they often fail to connect with the very people they are trying to help. Generic advice like "take a mental health day" doesn't resonate in a collapsing economy where survival is the daily goal.</p>
-          <h3>The Clinical Approach</h3>
-          <ul>
-            <li><strong>Minimized Exposure:</strong> Reducing harm by gathering context instead of dispensing generic advice.</li>
-            <li><strong>Pattern Recognition:</strong> Identifying longitudinal emotional patterns that users might miss.</li>
-            <li><strong>Cultural Nuance:</strong> Understanding the weight of Lebanese Arabic idioms.</li>
-          </ul>
-          <blockquote>"True innovation in mental health tech isn't just about better algorithms; it's about deeper empathy encoded into those algorithms."</blockquote>
-          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a safer, more effective mental health companion for the Lebanese community.</p>
+          <p className="lead">A look at language guidance, conversation design, and the limits of an early prototype.</p>
+          <p>In this prototype, the language guide and the conversation instructions play different roles. One addresses how everyday Lebanese Arabic and Arabizi are written; the other addresses how to ask questions and when to point people toward human support.</p>
         </>
-      )
+      ),
     },
     ar: {
-      title: "مقال: How We Train",
+      title: "كيف نصمّم النسخة التجريبية من ماي حياة؟",
       body: (
         <>
-          <p className="lead" dir="rtl">يستكشف هذا المقال التقاطعات بين علم النفس السريري وتكنولوجيا الذكاء الاصطناعي والمشهد الفريد للصحة النفسية في لبنان.</p>
-          <h2 dir="rtl">فهم السياق</h2>
-          <p dir="rtl">نهجنا في 'ماي حياة' مختلف جذرياً. من خلال الاستفادة من الذكاء الاصطناعي المخصص والمدرب على بيانات سريرية مجهولة، يمكننا تقديم دعم سليم علاجياً ومتوافق ثقافياً.</p>
-          <h2 dir="rtl">لماذا هذا مهم</h2>
-          <p dir="rtl">عندما يتم تصميم أدوات الصحة النفسية دون خصوصية ثقافية، فإنها تفشل في التواصل مع الأشخاص. النصائح مثل 'خذ يوم إجازة' لا تجد صدى في اقتصاد منهار حيث البقاء هو الهدف.</p>
-          <h3 dir="rtl">النهج السريري</h3>
-          <ul dir="rtl" className="text-right">
-            <li><strong>تقليل التعرض للأذى:</strong> تقليل الضرر عن طريق جمع السياق بدلاً من نصائح عامة.</li>
-            <li><strong>التعرف على الأنماط:</strong> تحديد الأنماط العاطفية التي قد يغفل عنها المستخدمون.</li>
-            <li><strong>الفروق الثقافية:</strong> فهم ثقل المصطلحات باللغة العربية اللبنانية.</li>
-          </ul>
-          <blockquote dir="rtl">"الابتكار الحقيقي في تكنولوجيا الصحة النفسية لا يتعلق فقط بخوارزميات أفضل؛ بل بتعاطف أعمق."</blockquote>
-          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني رفيقاً أكثر أماناً وفعالية للمجتمع اللبناني.</p>
+          <p className="lead" dir="rtl">نظرة على الإرشادات اللغوية وتصميم المحادثات وحدود النسخة التجريبية المبكرة.</p>
+          <p>في هذا النموذج، يؤدّي الدليل اللغوي وإرشادات المحادثة دورين مختلفين. يتناول الأول طريقة كتابة اللبنانية اليومية والعربيزي، ويتناول الثاني طرح الأسئلة ومتى يكون من المناسب التوجيه إلى دعم بشري.</p>
         </>
-      )
-    }
+      ),
+    },
   },
   "minimized-exposure": {
+    kind: "design-note",
     en: {
-      title: "Minimized Exposure",
+      title: "Why We Start With Questions",
       body: (
         <>
-          <p className="lead">This article explores the deep intersections of clinical psychology, AI technology, and the unique mental health landscape of Lebanon.</p>
-          <h2>Understanding the Context</h2>
-          <p>Our approach at My Hayat is fundamentally different. By leveraging purpose-built AI trained on anonymized clinical data, we can provide support that is both therapeutically sound and culturally resonant.</p>
-          <h2>Why It Matters</h2>
-          <p>When mental health tools are designed without cultural specificity, they often fail to connect with the very people they are trying to help. Generic advice like "take a mental health day" doesn't resonate in a collapsing economy where survival is the daily goal.</p>
-          <h3>The Clinical Approach</h3>
-          <ul>
-            <li><strong>Minimized Exposure:</strong> Reducing harm by gathering context instead of dispensing generic advice.</li>
-            <li><strong>Pattern Recognition:</strong> Identifying longitudinal emotional patterns that users might miss.</li>
-            <li><strong>Cultural Nuance:</strong> Understanding the weight of Lebanese Arabic idioms.</li>
-          </ul>
-          <blockquote>"True innovation in mental health tech isn't just about better algorithms; it's about deeper empathy encoded into those algorithms."</blockquote>
-          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a safer, more effective mental health companion for the Lebanese community.</p>
+          <p className="lead">A design note on keeping check-ins focused on listening and reflection.</p>
+          <p>A short conversation can ask one question at a time and give people a natural place to stop. The design goal is to leave room for reflection without making a longer session the default.</p>
         </>
-      )
+      ),
     },
     ar: {
-      title: "مقال: Minimized Exposure",
+      title: "لماذا نبدأ بالأسئلة؟",
       body: (
         <>
-          <p className="lead" dir="rtl">يستكشف هذا المقال التقاطعات بين علم النفس السريري وتكنولوجيا الذكاء الاصطناعي والمشهد الفريد للصحة النفسية في لبنان.</p>
-          <h2 dir="rtl">فهم السياق</h2>
-          <p dir="rtl">نهجنا في 'ماي حياة' مختلف جذرياً. من خلال الاستفادة من الذكاء الاصطناعي المخصص والمدرب على بيانات سريرية مجهولة، يمكننا تقديم دعم سليم علاجياً ومتوافق ثقافياً.</p>
-          <h2 dir="rtl">لماذا هذا مهم</h2>
-          <p dir="rtl">عندما يتم تصميم أدوات الصحة النفسية دون خصوصية ثقافية، فإنها تفشل في التواصل مع الأشخاص. النصائح مثل 'خذ يوم إجازة' لا تجد صدى في اقتصاد منهار حيث البقاء هو الهدف.</p>
-          <h3 dir="rtl">النهج السريري</h3>
-          <ul dir="rtl" className="text-right">
-            <li><strong>تقليل التعرض للأذى:</strong> تقليل الضرر عن طريق جمع السياق بدلاً من نصائح عامة.</li>
-            <li><strong>التعرف على الأنماط:</strong> تحديد الأنماط العاطفية التي قد يغفل عنها المستخدمون.</li>
-            <li><strong>الفروق الثقافية:</strong> فهم ثقل المصطلحات باللغة العربية اللبنانية.</li>
-          </ul>
-          <blockquote dir="rtl">"الابتكار الحقيقي في تكنولوجيا الصحة النفسية لا يتعلق فقط بخوارزميات أفضل؛ بل بتعاطف أعمق."</blockquote>
-          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني رفيقاً أكثر أماناً وفعالية للمجتمع اللبناني.</p>
+          <p className="lead" dir="rtl">ملاحظة حول تصميم محادثات قصيرة تركّز على الإصغاء والتأمل.</p>
+          <p>يمكن للمحادثة القصيرة طرح سؤال واحد في كل مرّة وإتاحة فرصة طبيعية للتوقّف. والهدف إفساح المجال للتأمل من دون جعل الجلسة الأطول هي الخيار الافتراضي.</p>
         </>
-      )
-    }
+      ),
+    },
   },
   "pattern-recognition": {
+    kind: "design-note",
     en: {
-      title: "Pattern Recognition",
+      title: "Reflecting on Recurring Patterns",
       body: (
         <>
-          <p className="lead">This article explores the deep intersections of clinical psychology, AI technology, and the unique mental health landscape of Lebanon.</p>
-          <h2>Understanding the Context</h2>
-          <p>Our approach at My Hayat is fundamentally different. By leveraging purpose-built AI trained on anonymized clinical data, we can provide support that is both therapeutically sound and culturally resonant.</p>
-          <h2>Why It Matters</h2>
-          <p>When mental health tools are designed without cultural specificity, they often fail to connect with the very people they are trying to help. Generic advice like "take a mental health day" doesn't resonate in a collapsing economy where survival is the daily goal.</p>
-          <h3>The Clinical Approach</h3>
-          <ul>
-            <li><strong>Minimized Exposure:</strong> Reducing harm by gathering context instead of dispensing generic advice.</li>
-            <li><strong>Pattern Recognition:</strong> Identifying longitudinal emotional patterns that users might miss.</li>
-            <li><strong>Cultural Nuance:</strong> Understanding the weight of Lebanese Arabic idioms.</li>
-          </ul>
-          <blockquote>"True innovation in mental health tech isn't just about better algorithms; it's about deeper empathy encoded into those algorithms."</blockquote>
-          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a safer, more effective mental health companion for the Lebanese community.</p>
+          <p className="lead">How a reflective prompt can help you think about a recurring concern without treating it as a diagnosis.</p>
+          <p>A prompt can invite someone to compare situations in their own words, such as what felt different at home and at work. That is an invitation to reflect, not evidence that the software has identified a clinical pattern.</p>
         </>
-      )
+      ),
     },
     ar: {
-      title: "مقال: Pattern Recognition",
+      title: "التأمل في الأنماط المتكرّرة",
       body: (
         <>
-          <p className="lead" dir="rtl">يستكشف هذا المقال التقاطعات بين علم النفس السريري وتكنولوجيا الذكاء الاصطناعي والمشهد الفريد للصحة النفسية في لبنان.</p>
-          <h2 dir="rtl">فهم السياق</h2>
-          <p dir="rtl">نهجنا في 'ماي حياة' مختلف جذرياً. من خلال الاستفادة من الذكاء الاصطناعي المخصص والمدرب على بيانات سريرية مجهولة، يمكننا تقديم دعم سليم علاجياً ومتوافق ثقافياً.</p>
-          <h2 dir="rtl">لماذا هذا مهم</h2>
-          <p dir="rtl">عندما يتم تصميم أدوات الصحة النفسية دون خصوصية ثقافية، فإنها تفشل في التواصل مع الأشخاص. النصائح مثل 'خذ يوم إجازة' لا تجد صدى في اقتصاد منهار حيث البقاء هو الهدف.</p>
-          <h3 dir="rtl">النهج السريري</h3>
-          <ul dir="rtl" className="text-right">
-            <li><strong>تقليل التعرض للأذى:</strong> تقليل الضرر عن طريق جمع السياق بدلاً من نصائح عامة.</li>
-            <li><strong>التعرف على الأنماط:</strong> تحديد الأنماط العاطفية التي قد يغفل عنها المستخدمون.</li>
-            <li><strong>الفروق الثقافية:</strong> فهم ثقل المصطلحات باللغة العربية اللبنانية.</li>
-          </ul>
-          <blockquote dir="rtl">"الابتكار الحقيقي في تكنولوجيا الصحة النفسية لا يتعلق فقط بخوارزميات أفضل؛ بل بتعاطف أعمق."</blockquote>
-          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني رفيقاً أكثر أماناً وفعالية للمجتمع اللبناني.</p>
+          <p className="lead" dir="rtl">كيف يساعدك سؤال تأملي على التفكير في أمر يتكرر، من دون اعتباره تشخيصاً.</p>
+          <p>قد يدعو السؤال الشخص إلى مقارنة مواقف بكلماته، مثل ما شعر به في المنزل مقارنةً بالعمل. هذه دعوة إلى التأمل، لا دليل على أن الأداة حدّدت نمطاً سريرياً.</p>
         </>
-      )
-    }
+      ),
+    },
   },
   "trust-factor": {
+    kind: "design-note",
     en: {
-      title: "Trust Factor",
+      title: "What Evidence Would Earn Trust?",
       body: (
         <>
-          <p className="lead">This article explores the deep intersections of clinical psychology, AI technology, and the unique mental health landscape of Lebanon.</p>
-          <h2>Understanding the Context</h2>
-          <p>Our approach at My Hayat is fundamentally different. By leveraging purpose-built AI trained on anonymized clinical data, we can provide support that is both therapeutically sound and culturally resonant.</p>
-          <h2>Why It Matters</h2>
-          <p>When mental health tools are designed without cultural specificity, they often fail to connect with the very people they are trying to help. Generic advice like "take a mental health day" doesn't resonate in a collapsing economy where survival is the daily goal.</p>
-          <h3>The Clinical Approach</h3>
-          <ul>
-            <li><strong>Minimized Exposure:</strong> Reducing harm by gathering context instead of dispensing generic advice.</li>
-            <li><strong>Pattern Recognition:</strong> Identifying longitudinal emotional patterns that users might miss.</li>
-            <li><strong>Cultural Nuance:</strong> Understanding the weight of Lebanese Arabic idioms.</li>
-          </ul>
-          <blockquote>"True innovation in mental health tech isn't just about better algorithms; it's about deeper empathy encoded into those algorithms."</blockquote>
-          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a safer, more effective mental health companion for the Lebanese community.</p>
+          <p className="lead">Why clear limitations and transparent evaluation matter for tools that discuss mental health.</p>
+          <p>A transparent evaluation should describe what was tested, how judgments were made, and which questions remain unanswered. Strong claims should point to the evidence behind them so readers can judge the limits for themselves.</p>
         </>
-      )
+      ),
     },
     ar: {
-      title: "مقال: Trust Factor",
+      title: "ما الأدلة التي تستحق الثقة؟",
       body: (
         <>
-          <p className="lead" dir="rtl">يستكشف هذا المقال التقاطعات بين علم النفس السريري وتكنولوجيا الذكاء الاصطناعي والمشهد الفريد للصحة النفسية في لبنان.</p>
-          <h2 dir="rtl">فهم السياق</h2>
-          <p dir="rtl">نهجنا في 'ماي حياة' مختلف جذرياً. من خلال الاستفادة من الذكاء الاصطناعي المخصص والمدرب على بيانات سريرية مجهولة، يمكننا تقديم دعم سليم علاجياً ومتوافق ثقافياً.</p>
-          <h2 dir="rtl">لماذا هذا مهم</h2>
-          <p dir="rtl">عندما يتم تصميم أدوات الصحة النفسية دون خصوصية ثقافية، فإنها تفشل في التواصل مع الأشخاص. النصائح مثل 'خذ يوم إجازة' لا تجد صدى في اقتصاد منهار حيث البقاء هو الهدف.</p>
-          <h3 dir="rtl">النهج السريري</h3>
-          <ul dir="rtl" className="text-right">
-            <li><strong>تقليل التعرض للأذى:</strong> تقليل الضرر عن طريق جمع السياق بدلاً من نصائح عامة.</li>
-            <li><strong>التعرف على الأنماط:</strong> تحديد الأنماط العاطفية التي قد يغفل عنها المستخدمون.</li>
-            <li><strong>الفروق الثقافية:</strong> فهم ثقل المصطلحات باللغة العربية اللبنانية.</li>
-          </ul>
-          <blockquote dir="rtl">"الابتكار الحقيقي في تكنولوجيا الصحة النفسية لا يتعلق فقط بخوارزميات أفضل؛ بل بتعاطف أعمق."</blockquote>
-          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني رفيقاً أكثر أماناً وفعالية للمجتمع اللبناني.</p>
+          <p className="lead" dir="rtl">أهمية توضيح الحدود وشفافية التقييم في الأدوات التي تتناول الصحة النفسية.</p>
+          <p>يوضّح التقييم الشفّاف ما اختُبر وكيف اتُّخذت الأحكام وأي أسئلة ما زالت بلا إجابة. وينبغي ربط الادّعاءات القوية بأدلّتها ليتمكّن القارئ من فهم حدودها.</p>
         </>
-      )
-    }
+      ),
+    },
   },
   "perinatal-depression": {
+    kind: "design-note",
     en: {
-      title: "Perinatal Depression",
+      title: "Design Questions About Perinatal Support",
       body: (
         <>
-          <p className="lead">This article explores the deep intersections of clinical psychology, AI technology, and the unique mental health landscape of Lebanon.</p>
-          <h2>Understanding the Context</h2>
-          <p>Our approach at My Hayat is fundamentally different. By leveraging purpose-built AI trained on anonymized clinical data, we can provide support that is both therapeutically sound and culturally resonant.</p>
-          <h2>Why It Matters</h2>
-          <p>When mental health tools are designed without cultural specificity, they often fail to connect with the very people they are trying to help. Generic advice like "take a mental health day" doesn't resonate in a collapsing economy where survival is the daily goal.</p>
-          <h3>The Clinical Approach</h3>
-          <ul>
-            <li><strong>Minimized Exposure:</strong> Reducing harm by gathering context instead of dispensing generic advice.</li>
-            <li><strong>Pattern Recognition:</strong> Identifying longitudinal emotional patterns that users might miss.</li>
-            <li><strong>Cultural Nuance:</strong> Understanding the weight of Lebanese Arabic idioms.</li>
-          </ul>
-          <blockquote>"True innovation in mental health tech isn't just about better algorithms; it's about deeper empathy encoded into those algorithms."</blockquote>
-          <p>We invite you to explore the rest of the Education Hub to learn more about how we are building a safer, more effective mental health companion for the Lebanese community.</p>
+          <p className="lead">Questions to consider when designing for pregnancy and the months after birth. This is not a My Hayat study or treatment recommendation.</p>
+          <p>A design review should ask what information a tool requests, how clearly it explains its limits, and how easily someone can find qualified human support. Answers to those questions are separate from evidence that a tool improves health outcomes.</p>
         </>
-      )
+      ),
     },
     ar: {
-      title: "مقال: Perinatal Depression",
+      title: "أسئلة حول تصميم الدعم في فترة الحمل وبعد الولادة",
       body: (
         <>
-          <p className="lead" dir="rtl">يستكشف هذا المقال التقاطعات بين علم النفس السريري وتكنولوجيا الذكاء الاصطناعي والمشهد الفريد للصحة النفسية في لبنان.</p>
-          <h2 dir="rtl">فهم السياق</h2>
-          <p dir="rtl">نهجنا في 'ماي حياة' مختلف جذرياً. من خلال الاستفادة من الذكاء الاصطناعي المخصص والمدرب على بيانات سريرية مجهولة، يمكننا تقديم دعم سليم علاجياً ومتوافق ثقافياً.</p>
-          <h2 dir="rtl">لماذا هذا مهم</h2>
-          <p dir="rtl">عندما يتم تصميم أدوات الصحة النفسية دون خصوصية ثقافية، فإنها تفشل في التواصل مع الأشخاص. النصائح مثل 'خذ يوم إجازة' لا تجد صدى في اقتصاد منهار حيث البقاء هو الهدف.</p>
-          <h3 dir="rtl">النهج السريري</h3>
-          <ul dir="rtl" className="text-right">
-            <li><strong>تقليل التعرض للأذى:</strong> تقليل الضرر عن طريق جمع السياق بدلاً من نصائح عامة.</li>
-            <li><strong>التعرف على الأنماط:</strong> تحديد الأنماط العاطفية التي قد يغفل عنها المستخدمون.</li>
-            <li><strong>الفروق الثقافية:</strong> فهم ثقل المصطلحات باللغة العربية اللبنانية.</li>
-          </ul>
-          <blockquote dir="rtl">"الابتكار الحقيقي في تكنولوجيا الصحة النفسية لا يتعلق فقط بخوارزميات أفضل؛ بل بتعاطف أعمق."</blockquote>
-          <p dir="rtl">ندعوك لاستكشاف بقية مركز التعلم لمعرفة المزيد حول كيف نبني رفيقاً أكثر أماناً وفعالية للمجتمع اللبناني.</p>
+          <p className="lead" dir="rtl">أسئلة تصميمية حول الحمل والأشهر التي تلي الولادة. هذه ليست دراسة من ماي حياة ولا توصية علاجية.</p>
+          <p>ينبغي أن تسأل مراجعة التصميم عن المعلومات التي تطلبها الأداة، ومدى وضوح شرح حدودها، وسهولة الوصول إلى دعم بشري مختصّ. الإجابة عن هذه الأسئلة منفصلة عن إثبات أي تحسّن صحي.</p>
         </>
-      )
-    }
+      ),
+    },
   },
   "what-is-rebt": {
     en: {

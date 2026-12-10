@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
@@ -8,11 +8,10 @@ import { Footer } from "@/components/layout/Footer";
 import { MyHayatCard } from "@/components/ui/MyHayatCard";
 import { BrandLinkButton } from "@/components/ui/BrandLinkButton";
 import { BrandSparkleTitle } from "@/components/ui/BrandSparkleTitle";
-import { useTranslation } from "@/lib/i18n";
-import { Search, BookOpen, Brain, Heart, Shield, Users, Mic, Sparkles, ArrowRight, Filter, Clock, Tag } from "lucide-react";
+import { Search, BookOpen, Brain, Heart, Shield, Users, Mic, Sparkles, ArrowRight, Filter, Clock, X } from "lucide-react";
 import { JapaneseCubesPattern } from "@/components/ui/JapaneseCubesPattern";
 
-type ContentCategory = "all" | "clinical-research" | "wellness" | "lebanese-context" | "guides" | "community" | "science" | "cbt-worksheets";
+type ContentCategory = "all" | "design-notes" | "wellness" | "lebanese-context" | "guides" | "community" | "science" | "cbt-worksheets";
 
 interface ContentItem {
   id: string;
@@ -26,82 +25,70 @@ interface ContentItem {
   borderColor: string;
   shadowColor: string;
   featured?: boolean;
-  author: string;
-  date: string;
 }
 
 const CONTENT_ITEMS: ContentItem[] = [
-  // ── Clinical Research (Inspired by real mental health AI research, rewritten for MyHayat) ──
+  // ── Prototype design notes ──
   {
     id: "purpose-built-ai",
-    title: "Why Purpose-Built AI Outperforms Generic Chatbots in Mental Health",
-    excerpt: "Our research shows that AI trained on anonymized clinical therapy data produces substantially safer and more therapeutically effective responses than general-purpose models like ChatGPT or Claude.",
-    category: "clinical-research",
-    categoryLabel: "Clinical Research",
+    title: "Designing for Lebanese Arabic and Arabizi",
+    excerpt: "Why everyday language and local context matter when designing a reflective chat experience.",
+    category: "design-notes",
+    categoryLabel: "Design Notes",
     readTime: "8 min",
     icon: <Brain className="w-6 h-6" />,
     accent: "from-myhayat-pink to-purple-500",
     borderColor: "border-myhayat-pink",
     shadowColor: "shadow-[6px_6px_0px_0px_var(--color-myhayat-pink)]",
     featured: true,
-    author: "Dr. Wajdi Waswas, Clinical Lead",
-    date: "June 2026",
   },
   {
     id: "real-world-outcomes",
-    title: "Real-World Outcomes: Symptom Reduction in Lebanese Users",
-    excerpt: "A proof-of-concept study using latent growth mixture modeling shows sustained improvements in depression and anxiety scores among My Hayat users over an 8-week period.",
-    category: "clinical-research",
-    categoryLabel: "Clinical Research",
+    title: "What an Outcomes Study Would Need to Measure",
+    excerpt: "A look at the kinds of evidence needed to tell whether a tool improves outcomes. My Hayat is not reporting user outcomes here.",
+    category: "design-notes",
+    categoryLabel: "Design Notes",
     readTime: "12 min",
     icon: <Brain className="w-6 h-6" />,
     accent: "from-purple-500 to-myhayat-salmon",
     borderColor: "border-purple-400",
     shadowColor: "shadow-[6px_6px_0px_0px_#a78bfa]",
-    author: "Dr. Hala Hala3, Research Director",
-    date: "May 2026",
   },
   {
     id: "dose-response",
-    title: "More Engagement, More Improvement: A Dose-Response Analysis",
-    excerpt: "Data from our first 10,000 users demonstrates a clear dose-response relationship — those who engage more frequently with My Hayat see proportionally greater symptom improvement.",
-    category: "clinical-research",
-    categoryLabel: "Clinical Research",
+    title: "Engagement Is Not an Outcome",
+    excerpt: "Why time spent chatting cannot, on its own, tell us whether someone feels or functions better.",
+    category: "design-notes",
+    categoryLabel: "Design Notes",
     readTime: "10 min",
     icon: <Brain className="w-6 h-6" />,
     accent: "from-myhayat-salmon to-myhayat-yellow",
     borderColor: "border-myhayat-salmon",
     shadowColor: "shadow-[var(--shadow-curved)]",
-    author: "Dr. Nader Nafsani, Data Science Lead",
-    date: "April 2026",
   },
   {
     id: "safety-benchmarks",
-    title: "Safety First: How We Benchmark Our AI Against Harmful Responses",
-    excerpt: "We audit 20,000 real conversations for harmful content. Our purpose-built model shows a 94% reduction in unsafe responses compared to general-purpose AI on suicide and self-harm test sets.",
-    category: "clinical-research",
-    categoryLabel: "Clinical Research",
+    title: "How to Think About Safety Benchmarks",
+    excerpt: "How test scenarios, clear rating criteria, and acknowledged limits can make a safety evaluation easier to interpret. No comparative score is reported here.",
+    category: "design-notes",
+    categoryLabel: "Design Notes",
     readTime: "7 min",
     icon: <Shield className="w-6 h-6" />,
     accent: "from-emerald-500 to-teal-500",
     borderColor: "border-emerald-400",
     shadowColor: "shadow-[6px_6px_0px_0px_#34d399]",
-    author: "Dr. Fadi Fobia, Safety Lead",
-    date: "March 2026",
   },
   {
     id: "behavioral-activation",
-    title: "Language Signals of Behavioral Activation Predict Real-World Outcomes",
-    excerpt: "Natural language processing analysis reveals that specific conversational patterns — shifts in verb tense, increased agency language — predict positive behavioral changes outside the app.",
-    category: "clinical-research",
-    categoryLabel: "Clinical Research",
+    title: "Language, Routines, and Reflection",
+    excerpt: "Why noticing changes in daily routines can be a prompt for reflection, without drawing clinical conclusions from a conversation.",
+    category: "design-notes",
+    categoryLabel: "Design Notes",
     readTime: "11 min",
     icon: <Brain className="w-6 h-6" />,
     accent: "from-blue-500 to-indigo-500",
     borderColor: "border-blue-400",
     shadowColor: "shadow-[6px_6px_0px_0px_#60a5fa]",
-    author: "Dr. Samar Awad, NLP Researcher",
-    date: "June 2026",
   },
   // ── Wellness & Self-Care ──
   {
@@ -115,8 +102,6 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-myhayat-pink to-myhayat-salmon",
     borderColor: "border-myhayat-pink",
     shadowColor: "shadow-[var(--shadow-curved-pink)]",
-    author: "My Hayat Wellness Team",
-    date: "June 2026",
   },
   {
     id: "sleep-anxiety-connection",
@@ -129,8 +114,6 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-indigo-500 to-purple-400",
     borderColor: "border-indigo-400",
     shadowColor: "shadow-[6px_6px_0px_0px_#818cf8]",
-    author: "Dr. Fatima Khoury, Sleep Specialist",
-    date: "May 2026",
   },
   {
     id: "journaling-mental-health",
@@ -143,8 +126,6 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-myhayat-yellow to-amber-400",
     borderColor: "border-myhayat-yellow",
     shadowColor: "shadow-[6px_6px_0px_0px_var(--color-myhayat-yellow)]",
-    author: "My Hayat Wellness Team",
-    date: "May 2026",
   },
   {
     id: "breathwork",
@@ -157,8 +138,6 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-teal-400 to-cyan-400",
     borderColor: "border-teal-400",
     shadowColor: "shadow-[6px_6px_0px_0px_#2dd4bf]",
-    author: "Dr. Maya Mania, Clinical Psychologist",
-    date: "April 2026",
   },
   {
     id: "digital-detox",
@@ -171,14 +150,12 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-rose-400 to-pink-500",
     borderColor: "border-rose-400",
     shadowColor: "shadow-[6px_6px_0px_0px_#fb7185]",
-    author: "My Hayat Wellness Team",
-    date: "March 2026",
   },
   // ── Lebanese Context ──
   {
     id: "mental-health-lebanon-crisis",
     title: "Mental Health in Lebanon: A Crisis Within a Crisis",
-    excerpt: "With less than 1 psychiatrist per 100,000 people outside Beirut, Lebanon's mental health infrastructure was already strained before 2020. The economic collapse and Beirut explosion compounded a generational trauma.",
+    excerpt: "A look at some barriers people in Lebanon face when seeking mental health support, including cost, distance, and stigma.",
     category: "lebanese-context",
     categoryLabel: "Lebanese Context",
     readTime: "9 min",
@@ -187,8 +164,6 @@ const CONTENT_ITEMS: ContentItem[] = [
     borderColor: "border-red-400",
     shadowColor: "shadow-[6px_6px_0px_0px_#f87171]",
     featured: true,
-    author: "Dr. Tawfiq Tawattor, Public Health Researcher",
-    date: "June 2026",
   },
   {
     id: "stigma-lebanese-culture",
@@ -201,8 +176,6 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-myhayat-salmon to-orange-400",
     borderColor: "border-myhayat-salmon",
     shadowColor: "shadow-[var(--shadow-curved)]",
-    author: "Lama Fayad, Cultural Researcher",
-    date: "May 2026",
   },
   {
     id: "diaspora-mental-health",
@@ -215,8 +188,6 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-sky-500 to-blue-500",
     borderColor: "border-sky-400",
     shadowColor: "shadow-[6px_6px_0px_0px_#38bdf8]",
-    author: "Dr. Samar Awad, Clinical Psychologist",
-    date: "April 2026",
   },
   {
     id: "therapy-lebanese-arabic",
@@ -229,13 +200,11 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-emerald-400 to-green-500",
     borderColor: "border-emerald-400",
     shadowColor: "shadow-[6px_6px_0px_0px_#34d399]",
-    author: "Dr. Fadi Fobia, Linguistics Advisor",
-    date: "March 2026",
   },
   {
     id: "economic-collapse-mental-toll",
     title: "The Mental Toll of Economic Collapse: Lebanon's Silent Epidemic",
-    excerpt: "A 2024 WHO survey found that 1 in 4 Lebanese adults show signs of clinical depression. The economic crisis didn't just empty bank accounts — it shattered trust, routines, and hope.",
+    excerpt: "A look at how financial uncertainty can affect daily routines, relationships, and access to support.",
     category: "lebanese-context",
     categoryLabel: "Lebanese Context",
     readTime: "10 min",
@@ -243,14 +212,12 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-amber-500 to-orange-500",
     borderColor: "border-amber-400",
     shadowColor: "shadow-[6px_6px_0px_0px_#fbbf24]",
-    author: "Dr. Nour Yammine, Socioeconomic Analyst",
-    date: "February 2026",
   },
   // ── Practical Guides ──
   {
     id: "first-therapy-session",
-    title: "What to Expect in Your First AI Therapy Session",
-    excerpt: "Nervous about opening up to an AI? Here's a complete walkthrough of what your first conversation with My Hayat looks like — from the opening question to your personalized insights report.",
+    title: "What to Expect in the My Hayat Demo",
+    excerpt: "See how a sample check-in begins and how reflective questions are presented in the prototype.",
     category: "guides",
     categoryLabel: "Practical Guide",
     readTime: "5 min",
@@ -258,13 +225,11 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-myhayat-pink to-myhayat-yellow",
     borderColor: "border-myhayat-pink",
     shadowColor: "shadow-[var(--shadow-curved-pink)]",
-    author: "My Hayat Team",
-    date: "June 2026",
   },
   {
     id: "panic-attack-guide",
-    title: "Emergency Guide: What to Do During a Panic Attack",
-    excerpt: "Your heart is racing, you can't breathe, and you feel like you're dying. You're not. Here's a step-by-step guide to riding out a panic attack — techniques that work in real time.",
+    title: "A Resource on Panic Attacks",
+    excerpt: "General information about panic attacks. This resource cannot diagnose symptoms or replace medical or emergency care.",
     category: "guides",
     categoryLabel: "Practical Guide",
     readTime: "4 min",
@@ -272,8 +237,6 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-red-500 to-rose-500",
     borderColor: "border-red-400",
     shadowColor: "shadow-[6px_6px_0px_0px_#f87171]",
-    author: "Dr. Maya Mania, Clinical Psychologist",
-    date: "May 2026",
   },
   {
     id: "setting-boundaries",
@@ -286,8 +249,6 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-violet-500 to-purple-500",
     borderColor: "border-violet-400",
     shadowColor: "shadow-[6px_6px_0px_0px_#8b5cf6]",
-    author: "Dr. Hala Hala3, Psychotherapist",
-    date: "April 2026",
   },
   {
     id: "grief-processing",
@@ -300,8 +261,6 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-slate-400 to-gray-500",
     borderColor: "border-slate-400",
     shadowColor: "shadow-[6px_6px_0px_0px_#94a3b8]",
-    author: "Dr. Wajdi Waswas, Grief Counselor",
-    date: "March 2026",
   },
   {
     id: "supporting-loved-one",
@@ -314,10 +273,8 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-pink-400 to-rose-400",
     borderColor: "border-pink-400",
     shadowColor: "shadow-[6px_6px_0px_0px_#f472b6]",
-    author: "My Hayat Wellness Team",
-    date: "February 2026",
   },
-  // ── Community Stories ──
+  // ── Illustrative Stories ──
   {
     id: "aya-story",
     title: "Aya's Story: Finding My Voice After the Explosion",
@@ -329,8 +286,6 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-myhayat-pink to-rose-400",
     borderColor: "border-myhayat-pink",
     shadowColor: "shadow-[var(--shadow-curved-pink)]",
-    author: "Aya M., South Lebanon",
-    date: "June 2026",
   },
   {
     id: "rami-story",
@@ -343,8 +298,6 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-blue-400 to-cyan-400",
     borderColor: "border-blue-400",
     shadowColor: "shadow-[6px_6px_0px_0px_#60a5fa]",
-    author: "Rami K., Beirut",
-    date: "May 2026",
   },
   {
     id: "um-ali-story",
@@ -357,8 +310,6 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-amber-400 to-yellow-400",
     borderColor: "border-amber-400",
     shadowColor: "shadow-[6px_6px_0px_0px_#fbbf24]",
-    author: "Um Ali, Tripoli",
-    date: "April 2026",
   },
   {
     id: "samar-story",
@@ -371,8 +322,6 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-teal-400 to-emerald-400",
     borderColor: "border-teal-400",
     shadowColor: "shadow-[6px_6px_0px_0px_#2dd4bf]",
-    author: "Samar T., Montreal (originally Saida)",
-    date: "March 2026",
   },
   {
     id: "michel-story",
@@ -385,14 +334,12 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-indigo-400 to-violet-400",
     borderColor: "border-indigo-400",
     shadowColor: "shadow-[6px_6px_0px_0px_#818cf8]",
-    author: "Michel B., Jounieh",
-    date: "February 2026",
   },
   // ── Science & Technology ──
   {
     id: "how-we-train",
-    title: "How We Train Our AI: From Clinical Sessions to Compassionate Responses",
-    excerpt: "Our model is trained on a large-scale dataset of anonymized therapy sessions from Lebanese clinics — not internet scraped data. Here's a look inside our clinical data pipeline and why it matters.",
+    title: "How We Design the My Hayat Prototype",
+    excerpt: "A look at language guidance, conversation design, and the limits of an early prototype.",
     category: "science",
     categoryLabel: "Science & Tech",
     readTime: "10 min",
@@ -401,13 +348,11 @@ const CONTENT_ITEMS: ContentItem[] = [
     borderColor: "border-myhayat-yellow",
     shadowColor: "shadow-[6px_6px_0px_0px_var(--color-myhayat-yellow)]",
     featured: true,
-    author: "Dr. Nader Nafsani, AI Research Lead",
-    date: "June 2026",
   },
   {
     id: "minimized-exposure",
-    title: "Minimized Exposure: Why Our AI Doesn't Just Tell You What You Want to Hear",
-    excerpt: "Unlike generic chatbots that optimize for engagement, My Hayat uses a minimized exposure approach — gathering information rather than giving advice, and redirecting to professionals when needed.",
+    title: "Why We Start With Questions",
+    excerpt: "A design note on keeping check-ins focused on listening and reflection.",
     category: "science",
     categoryLabel: "Science & Tech",
     readTime: "8 min",
@@ -415,13 +360,11 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-emerald-500 to-teal-400",
     borderColor: "border-emerald-400",
     shadowColor: "shadow-[6px_6px_0px_0px_#34d399]",
-    author: "Dr. Fadi Fobia, Safety Architect",
-    date: "May 2026",
   },
   {
     id: "pattern-recognition",
-    title: "How My Hayat Discovers Your Emotional Patterns",
-    excerpt: "Each conversation teaches the AI more about you. Using longitudinal NLP analysis, My Hayat connects today's stress to a recurring pattern from weeks ago — offering insights you can't see yourself.",
+    title: "Reflecting on Recurring Patterns",
+    excerpt: "How a reflective prompt can help you think about a recurring concern without treating it as a diagnosis.",
     category: "science",
     categoryLabel: "Science & Tech",
     readTime: "7 min",
@@ -429,13 +372,11 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-violet-500 to-purple-400",
     borderColor: "border-violet-400",
     shadowColor: "shadow-[6px_6px_0px_0px_#8b5cf6]",
-    author: "Dr. Samar Awad, NLP Researcher",
-    date: "April 2026",
   },
   {
     id: "trust-factor",
-    title: "The Trust Factor: Why Scientific Validation Matters for AI Mental Health",
-    excerpt: "Anyone can build a chatbot. Proving it actually helps — without causing harm — requires clinical rigor, safety audits, and transparent outcome data. Here's our validation framework.",
+    title: "What Evidence Would Earn Trust?",
+    excerpt: "Why clear limitations and transparent evaluation matter for tools that discuss mental health.",
     category: "science",
     categoryLabel: "Science & Tech",
     readTime: "9 min",
@@ -443,13 +384,11 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-myhayat-salmon to-red-400",
     borderColor: "border-myhayat-salmon",
     shadowColor: "shadow-[var(--shadow-curved)]",
-    author: "Dr. Hala Hala3, Research Director",
-    date: "March 2026",
   },
   {
     id: "perinatal-depression",
-    title: "AI Support for Perinatal Depression: Early Results from Lebanese Mothers",
-    excerpt: "Postpartum depression affects 1 in 5 Lebanese mothers, yet most never seek help. Our pilot study shows that AI-based support during and after pregnancy can significantly reduce PHQ-9 scores.",
+    title: "Design Questions About Perinatal Support",
+    excerpt: "Questions to consider when designing for pregnancy and the months after birth. This is not a My Hayat study or treatment recommendation.",
     category: "science",
     categoryLabel: "Science & Tech",
     readTime: "11 min",
@@ -457,8 +396,6 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-pink-400 to-rose-300",
     borderColor: "border-pink-400",
     shadowColor: "shadow-[6px_6px_0px_0px_#f472b6]",
-    author: "Dr. Fatima Khoury, Perinatal Specialist",
-    date: "February 2026",
   },
   // ── CBT Worksheets & Resources ──
   {
@@ -472,8 +409,6 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-blue-500 to-indigo-500",
     borderColor: "border-blue-400",
     shadowColor: "shadow-[6px_6px_0px_0px_#60a5fa]",
-    author: "Clinical Team (via Psychology Tools)",
-    date: "June 2026",
   },
   {
     id: "tact-using-pauses-assertively",
@@ -486,8 +421,6 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-teal-400 to-cyan-400",
     borderColor: "border-teal-400",
     shadowColor: "shadow-[6px_6px_0px_0px_#2dd4bf]",
-    author: "Clinical Team (via Psychology Tools)",
-    date: "June 2026",
   },
   {
     id: "what-is-dbt",
@@ -500,8 +433,6 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-myhayat-pink to-myhayat-lavender",
     borderColor: "border-myhayat-pink",
     shadowColor: "shadow-[var(--shadow-curved-pink)]",
-    author: "Clinical Team (via Psychology Tools)",
-    date: "June 2026",
   },
   {
     id: "stop-ending-conversations-assertively",
@@ -514,8 +445,6 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-amber-400 to-orange-400",
     borderColor: "border-amber-400",
     shadowColor: "shadow-[6px_6px_0px_0px_#fbbf24]",
-    author: "Clinical Team (via Psychology Tools)",
-    date: "June 2026",
   },
   {
     id: "lace-using-empathy-assertively",
@@ -528,18 +457,16 @@ const CONTENT_ITEMS: ContentItem[] = [
     accent: "from-emerald-400 to-green-500",
     borderColor: "border-emerald-400",
     shadowColor: "shadow-[6px_6px_0px_0px_#34d399]",
-    author: "Clinical Team (via Psychology Tools)",
-    date: "June 2026",
   },
 ];
 
 const CATEGORIES: { value: ContentCategory; label: string; icon: React.ReactNode }[] = [
   { value: "all", label: "All Topics", icon: <Filter className="w-4 h-4" /> },
-  { value: "clinical-research", label: "Clinical Research", icon: <Brain className="w-4 h-4" /> },
+  { value: "design-notes", label: "Design Notes", icon: <Brain className="w-4 h-4" /> },
   { value: "wellness", label: "Wellness", icon: <Heart className="w-4 h-4" /> },
   { value: "lebanese-context", label: "Lebanese Context", icon: <Users className="w-4 h-4" /> },
   { value: "guides", label: "Practical Guides", icon: <BookOpen className="w-4 h-4" /> },
-  { value: "community", label: "Community Stories", icon: <Mic className="w-4 h-4" /> },
+  { value: "community", label: "Illustrative Stories", icon: <Mic className="w-4 h-4" /> },
   { value: "science", label: "Science & Tech", icon: <Sparkles className="w-4 h-4" /> },
   { value: "cbt-worksheets", label: "CBT Worksheets", icon: <BookOpen className="w-4 h-4" /> },
 ];
@@ -555,17 +482,16 @@ function ResourceCard({ item, featured = false }: { item: ContentItem; featured?
           {item.categoryLabel}
         </div>
         <h3 className={"font-titan leading-tight text-white " + (featured ? "text-xl" : "text-lg")}>{item.title}</h3>
-        <p className="text-gray-200 text-sm leading-relaxed line-clamp-3 flex-1">{item.excerpt}</p>
+        <p className="text-gray-200 text-sm leading-relaxed flex-1">{item.excerpt}</p>
         <div className="mt-auto pt-3 border-t border-white/20 flex flex-wrap justify-between items-center gap-2">
           <div className="text-xs text-white/75">
-            {featured ? <span><Clock className="inline w-3 h-3" /> {item.readTime}</span> :
-              <span>{item.author} · {item.date}</span>}
+            <span className="inline-flex items-center gap-1.5"><Clock aria-hidden="true" className="size-3" />{item.readTime}</span>
           </div>
           {/* The Read pill alone is interactive: no links wrapped around card or article content. */}
           <Link href={"/education-hub/" + item.id}
             aria-label={"Read " + item.title}
-            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border-2 border-myhayat-yellow bg-myhayat-salmon text-[#292c3a] px-4 py-1.5 text-sm font-extrabold shadow-[2px_2px_0px_0px_#FEC810] hover:bg-myhayat-yellow focus-visible:outline-2 focus-visible:outline-white">
-            Read <ArrowRight size={15} />
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border-2 border-myhayat-yellow bg-myhayat-salmon text-[#292c3a] min-h-11 px-4 py-2 text-sm font-extrabold shadow-[2px_2px_0px_0px_#FEC810] hover:bg-myhayat-yellow focus-visible:outline-2 focus-visible:outline-white">
+            Read <ArrowRight size={15} className="rtl:rotate-180" aria-hidden="true" />
           </Link>
         </div>
       </div>
@@ -574,20 +500,22 @@ function ResourceCard({ item, featured = false }: { item: ContentItem; featured?
 }
 
 export default function EducationHub() {
-  const { t } = useTranslation();
+  const searchInput = useRef<HTMLInputElement>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<ContentCategory>("all");
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredItems = useMemo(() => {
     return CONTENT_ITEMS.filter((item) => {
       const matchesCategory = activeCategory === "all" || item.category === activeCategory;
-      const matchesSearch = !searchQuery || 
-        item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.author.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchesSearch = !normalizedQuery ||
+        [item.title, item.excerpt, item.categoryLabel].some((value) =>
+          value.toLowerCase().includes(normalizedQuery),
+        );
       return matchesCategory && matchesSearch;
     });
-  }, [searchQuery, activeCategory]);
+  }, [normalizedQuery, activeCategory]);
 
   const featuredItems = CONTENT_ITEMS.filter((item) => item.featured);
 
@@ -597,8 +525,8 @@ export default function EducationHub() {
 
       <main className="flex-grow w-full">
         {/* HERO SECTION */}
-        <section className="relative pt-32 pb-20 px-4 md:px-8 overflow-hidden">
-          <div className="absolute inset-0 gradient-warm opacity-60" />
+        <section className="relative pt-28 pb-14 px-5 md:pt-32 md:pb-20 md:px-8 overflow-hidden">
+          <div className="absolute inset-0 gradient-warm opacity-35 dark:opacity-25 pointer-events-none" />
           
           {/* Decorative SVGs */}
           <img src="/decor_mushroom_1.svg" alt="" className="absolute top-20 right-10 w-32 h-32 opacity-10 animate-float hidden lg:block" />
@@ -608,33 +536,42 @@ export default function EducationHub() {
           
           <div className="relative z-10 max-w-7xl mx-auto text-center space-y-8">
             {/* Watermelon decoration */}
-            <div className="inline-flex items-center gap-3 mb-4">
-              <Image src="/Watermelon.png" alt="Watermelon" width={48} height={48} className="animate-bounce-slow" />
+            <div className="inline-flex items-center gap-2 sm:gap-3">
+              <Image src="/Watermelon.png" alt="" width={48} height={48} className="size-8 sm:size-12 motion-safe:animate-bounce-slow" />
               <span className="px-4 py-1.5 bg-myhayat-yellow text-gray-900 font-bold rounded-full text-sm uppercase tracking-wider border-2 border-white shadow-sm">
                 Education Hub
               </span>
-              <Image src="/Watermelon.png" alt="Watermelon" width={48} height={48} className="animate-bounce-slow scale-x-[-1]" style={{ animationDelay: "0.5s" }} />
+              <Image src="/Watermelon.png" alt="" width={48} height={48} className="size-8 sm:size-12 motion-safe:animate-bounce-slow scale-x-[-1]" style={{ animationDelay: "0.5s" }} />
             </div>
             
-            <h1 className="text-5xl md:text-7xl font-titan leading-[0.9]">
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-titan leading-tight text-balance">
               <BrandSparkleTitle count={11}>Learn. Heal. Grow.</BrandSparkleTitle>
             </h1>
             
-            <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-              Clinical research, practical guides, and real stories from the Lebanese community — all in one place.
+            <p className="text-base sm:text-xl md:text-2xl text-gray-700 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
+              Design notes, practical resources, and illustrative stories for the Lebanese community.
             </p>
 
             {/* Search Bar */}
             <div className="max-w-2xl mx-auto relative">
               <div className="relative">
-                <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                <Search aria-hidden="true" className="pointer-events-none absolute start-5 top-1/2 -translate-y-1/2 size-5 text-gray-600 dark:text-gray-300" />
                 <input
-                  type="text"
+                  ref={searchInput}
+                  type="search"
+                  aria-label="Search educational resources"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search articles, guides, research..."
-                  className="w-full h-16 pl-14 pr-6 rounded-full border-4 border-myhayat-salmon dark:border-myhayat-pink/50 bg-white dark:bg-[#251320] text-lg focus:outline-none focus:ring-4 focus:ring-myhayat-pink/20 shadow-[var(--shadow-curved)] transition-all"
+                  className="w-full h-14 sm:h-16 ps-14 pe-14 rounded-full border-4 border-myhayat-salmon dark:border-myhayat-pink/50 bg-white dark:bg-[#251320] text-base sm:text-lg [&::-webkit-search-cancel-button]:appearance-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-700 dark:focus-visible:outline-myhayat-yellow shadow-[var(--shadow-curved)] transition-all"
                 />
+                {searchQuery && (
+                  <button type="button" aria-label="Clear search"
+                    onClick={() => { setSearchQuery(""); searchInput.current?.focus(); }}
+                    className="absolute end-2 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full text-gray-700 hover:bg-pink-50 focus-visible:outline-2 focus-visible:outline-pink-700 dark:text-gray-200 dark:hover:bg-white/10 dark:focus-visible:outline-myhayat-yellow">
+                    <X size={18} aria-hidden="true" />
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -646,25 +583,25 @@ export default function EducationHub() {
             {CATEGORIES.map((cat) => (
               <button key={cat.value} type="button" onClick={() => setActiveCategory(cat.value)}
                 aria-pressed={activeCategory === cat.value}
-                className={"w-full min-w-0 h-12 flex items-center justify-center gap-1.5 rounded-full font-bold text-[0.75rem] sm:text-sm border-2 transition-colors " +
+                className={"w-full min-w-0 min-h-12 px-2 py-2 flex items-center justify-center gap-1.5 rounded-2xl sm:rounded-full font-bold text-xs leading-tight sm:text-sm border-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-700 dark:focus-visible:outline-myhayat-yellow " +
                   (activeCategory === cat.value
-                    ? "bg-myhayat-pink text-white border-myhayat-salmon shadow-[3px_3px_0px_0px_var(--color-myhayat-salmon)]"
+                    ? "bg-myhayat-pink text-[#291528] border-myhayat-salmon shadow-[3px_3px_0px_0px_var(--color-myhayat-salmon)]"
                     : "bg-white dark:bg-[#251320] text-gray-700 dark:text-gray-200 border-myhayat-salmon/50 hover:border-myhayat-pink")}>
-                <span className="shrink-0">{cat.icon}</span>
-                <span className="truncate">{cat.label}</span>
+                <span aria-hidden="true" className="shrink-0">{cat.icon}</span>
+                <span>{cat.label}</span>
               </button>
             ))}
           </div>
         </section>
 
-        {activeCategory === "all" && !searchQuery && (
+        {activeCategory === "all" && !normalizedQuery && (
           <section className="px-4 md:px-8 max-w-7xl mx-auto mb-16">
             <h2 className="text-3xl font-titan mb-8 flex items-center gap-3">
               <Sparkles className="w-8 h-8 text-myhayat-yellow" />
-              Featured Research
+              Featured Resources
             </h2>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mb-5">Illustrative bylines and characters are fictional; they do not represent actual clinicians or research endorsements.</p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <p className="mb-5 max-w-2xl text-sm text-gray-700 dark:text-gray-300">Design notes describe prototype goals. Community stories are illustrative, not testimonials or clinical evidence.</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
               {featuredItems.map((item) => (
                 <ResourceCard key={item.id} item={item} featured />
               ))}
@@ -673,23 +610,24 @@ export default function EducationHub() {
         )}
 
         <section className="px-4 md:px-8 max-w-7xl mx-auto mb-14 md:mb-20">
+          {activeCategory === "community" && <p className="mb-4 text-sm text-gray-700 dark:text-gray-300">These scenarios are illustrative, not testimonials.</p>}
           <div className="flex flex-wrap items-center justify-between gap-2 mb-7">
             <h2 className="text-3xl font-titan flex items-center gap-3">
               <BookOpen className="w-8 h-8 text-myhayat-salmon" />
               {activeCategory === "all" ? "All Resources" : CATEGORIES.find((cat) => cat.value === activeCategory)?.label}
             </h2>
-            <span className="text-sm text-gray-500 dark:text-gray-300 font-mono">
+            <span role="status" className="text-sm text-gray-600 dark:text-gray-300">
               {filteredItems.length} {filteredItems.length === 1 ? "article" : "articles"}
             </span>
           </div>
           {filteredItems.length === 0 ? (
             <div className="text-center py-20">
-              <Image src="/Watermelon.png" alt="No results" width={80} height={80} className="mx-auto mb-4 opacity-40" />
+              <Image src="/Watermelon.png" alt="" width={80} height={80} className="mx-auto mb-4 opacity-40" />
               <p className="text-xl text-gray-500 font-titan">No articles found</p>
               <p className="text-gray-500 mt-2">Try a different search or category</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
               {filteredItems.map((item) => (
                 <ResourceCard key={item.id} item={item} />
               ))}
@@ -699,24 +637,24 @@ export default function EducationHub() {
 
         {/* CTA BANNER */}
         <section className="mx-4 md:mx-8 mb-24">
-          <div className="max-w-7xl mx-auto relative rounded-[3rem] bg-gradient-to-r from-myhayat-pink via-myhayat-salmon to-myhayat-yellow p-12 md:p-16 overflow-hidden border-4 border-white/20">
+          <div className="max-w-7xl mx-auto relative isolate rounded-3xl md:rounded-[3rem] bg-linear-to-br from-myhayat-pink via-myhayat-salmon to-myhayat-yellow p-6 sm:p-10 md:p-16 overflow-hidden border-4 border-white/20 text-[#291528]">
             <JapaneseCubesPattern size={28} opacity={0.1} className={"absolute inset-0 pointer-events-none -z-10" + " mix-blend-overlay"} />
             <img src="/decor_cloud_1.svg" alt="" className="absolute -bottom-20 -right-20 w-96 opacity-10" />
             
-            <div className="relative z-10 flex flex-col md:flex-row items-center gap-8">
-              <div className="flex-1 text-center md:text-start space-y-4">
-                <h2 className="text-3xl md:text-5xl font-titan text-white leading-tight">
-                  <BrandSparkleTitle count={9} color="yellow">Ready to start your journey?</BrandSparkleTitle>
+            <div className="relative z-10 flex flex-col lg:flex-row items-center gap-5 lg:gap-8">
+              <div className="flex-1 text-center lg:text-start space-y-3">
+                <h2 className="text-3xl md:text-5xl font-titan leading-tight text-balance">
+                  See how the demo works
                 </h2>
-                <p className="text-lg text-white/80 max-w-xl">
-                  My Hayat combines clinical expertise with AI to offer support that understands your culture, your language, and your story.
+                <p className="text-base md:text-lg max-w-xl">
+                  Try a guided demo of the pre-beta experience in Lebanese Arabic or Arabizi. It is not therapy or crisis support.
                 </p>
               </div>
               <div className="shrink-0 flex flex-col sm:flex-row gap-4 items-center">
                 <BrandLinkButton href="/chat" variant="outline" className="w-full sm:w-auto text-lg px-8">
                   Try a Free Demo
                 </BrandLinkButton>
-                <img src="/Illustrations/mom and her daughter are painting a picture.svg" alt="Mom and daughter painting" className="w-48 h-auto hidden md:block" />
+                <img src="/Illustrations/mom and her daughter are painting a picture.svg" alt="" className="w-36 h-auto hidden xl:block" />
               </div>
             </div>
           </div>
