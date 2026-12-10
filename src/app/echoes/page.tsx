@@ -36,7 +36,7 @@ export default function EchoesPage() {
       num: "03",
       icon: <MessageCircle className="w-7 h-7" />,
       title: "Conversation",
-      desc: "Have guided conversations that reflect your loved one's warmth. Every session is clinically supervised in design.",
+      desc: "The concept pairs guided reflection with a simulated voice. It is not a supervised clinical session.",
       color: "bg-myhayat-teal",
     },
     {
@@ -85,17 +85,15 @@ export default function EchoesPage() {
                 When words aren&apos;t enough to say goodbye
               </h2>
               <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-                Echoes is a premium grief support feature designed with clinical oversight. It lets you hear supportive reflections 
-                in the reproduced voice of a departed loved one — not as communication, but as a <em>symbolic remembrance ritual</em>.
+                Echoes is a proposed remembrance feature exploring how a simulated voice might fit into a <em>symbolic remembrance ritual</em>. It is not a way to communicate with someone who has died.
               </p>
               <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
-                Built in partnership with grief specialists and rooted in Lebanese mourning traditions, Echoes helps you 
-                process loss at your own pace, in your own language.
+                The concept draws on Lebanese mourning traditions and is intended for personal reflection, at your own pace and in your own language.
               </p>
               <div className="flex items-center gap-3 p-4 rounded-2xl bg-myhayat-pink/10 dark:bg-myhayat-pink/5 border-2 border-myhayat-pink/20">
                 <img src="/decor_eye_in_hand.svg" alt="" className="w-10 h-10 opacity-60" />
                 <p className="text-sm text-gray-600 dark:text-gray-400 font-medium">
-                  Designed with cultural sensitivity, clinical supervision, and full ethical review.
+                  Echoes is a concept, not a treatment or a substitute for grief counseling.
                 </p>
               </div>
             </div>

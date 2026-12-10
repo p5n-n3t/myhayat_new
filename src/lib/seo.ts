@@ -168,7 +168,7 @@ export function articleJsonLd(article: ArticleSeo) {
     dateModified: article.modifiedTime ?? article.publishedTime ?? "2026-06-22T00:00:00.000Z",
     author: {
       "@type": "Organization",
-      name: `${SITE_NAME} Clinical Content Team`,
+      name: SITE_NAME,
     },
   };
 }

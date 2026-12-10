@@ -4,11 +4,9 @@ import React from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MyHayatCard } from "@/components/ui/MyHayatCard";
-import { MyHayatButton } from "@/components/ui/MyHayatButton";
 import { useTranslation } from "@/lib/i18n";
-import { Shield, Heart, BookOpen, Clock, Brain, Users, Sparkles, ArrowRight, Database, Lock, Stethoscope } from "lucide-react";
+import { ArrowRight, Brain } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { JapaneseCubesPattern } from "@/components/ui/JapaneseCubesPattern";
 import { BrandSparkleTitle } from "@/components/ui/BrandSparkleTitle";
 import { BrandLinkButton } from "@/components/ui/BrandLinkButton";
@@ -36,29 +34,29 @@ export default function AboutPage() {
   const differentiators = [
     {
       icon: <BrandIcon kind="bloom" size={52} />,
-      title: "Trained on Real Clinical Data",
-      desc: "Our model is trained on a large-scale dataset of anonymized therapy sessions from Lebanese clinics — not internet-scraped conversational data. This means the AI understands clinical dynamics and therapeutic techniques.",
+      title: "Built Around Context",
+      desc: "The prototype is designed to ask what is happening in your own words before offering a reflection.",
       color: "text-myhayat-pink",
       accent: "from-myhayat-pink to-purple-500",
     },
     {
       icon: <BrandIcon kind="heart" size={52} />,
       title: "Minimized Exposure Model",
-      desc: "Unlike chatbots that optimize for engagement, My Hayat uses an information-gathering approach. It asks questions rather than giving advice, and redirects to professionals when appropriate.",
+      desc: "We are exploring how short check-ins and reflective questions can keep conversations focused without encouraging longer sessions.",
       color: "text-emerald-500",
       accent: "from-emerald-500 to-teal-400",
     },
     {
       icon: <BrandIcon kind="eye" size={52} />,
-      title: "Purpose-Built Safety",
-      desc: "General-purpose AI produces harmful responses at significantly higher rates than purpose-built models. Our clinical training data creates a safer baseline that guardrails then improve further.",
+      title: "Clear Limits",
+      desc: "My Hayat is not medical care or a crisis service. The prototype is designed to point people toward human support when their needs are beyond its scope.",
       color: "text-myhayat-yellow",
       accent: "from-myhayat-yellow to-amber-400",
     },
     {
       icon: <BrandIcon kind="flower" size={52} />,
-      title: "Lebanese Cultural Intelligence",
-      desc: "Trained to understand Lebanese Arabic dialect, cultural taboos around mental health, family dynamics, the economic crisis context, and diaspora guilt patterns.",
+      title: "Lebanese Arabic and Arabizi",
+      desc: "We are building for the way Lebanese people actually talk: mixing Arabic, Arabizi, English and French in the same conversation.",
       color: "text-myhayat-salmon",
       accent: "from-myhayat-salmon to-orange-400",
     },
@@ -71,9 +69,9 @@ export default function AboutPage() {
       <main className="flex-grow w-full">
 
         {/* Hero Section */}
-        <section className="relative pt-36 pb-20 px-4 md:px-8 overflow-hidden section-daylight">
+        <section className="relative pt-28 pb-12 md:pt-36 md:pb-20 px-4 md:px-8 overflow-hidden section-daylight">
           {/* Decorative: Planet in background */}
-          <img src="/decor_hayat_planet.svg" alt="" className="absolute -top-20 -right-32 w-[500px] h-[500px] opacity-10 dark:opacity-5 pointer-events-none pointer-events-none" />
+          <img src="/decor_hayat_planet.svg" alt="" className="absolute -top-20 -right-32 w-[500px] h-[500px] opacity-10 dark:opacity-5 pointer-events-none" />
           {/* Decorative: Eye in hand (hamsa) — culturally significant */}
           <img src="/decor_eye_in_hand.svg" alt="" className="absolute bottom-10 -left-16 w-40 h-40 opacity-8 dark:opacity-5 pointer-events-none animate-breathe hidden lg:block" />
 
@@ -83,30 +81,30 @@ export default function AboutPage() {
               <span className="text-sm font-bold text-gray-800 dark:text-gray-200 tracking-wider uppercase">Purpose-Built AI</span>
             </div>
             
-            <h1 className="text-5xl md:text-7xl font-titan leading-tight">
-              <BrandSparkleTitle count={15}>{t("about.hero.title")}{" "}{t("about.hero.titleHighlight")}</BrandSparkleTitle>
+            <h1 className="text-3xl sm:text-5xl md:text-7xl font-titan leading-tight text-balance">
+              {t("about.hero.title")}{" "}{t("about.hero.titleHighlight")}
             </h1>
-            <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
-              My Hayat is the first AI mental health companion built specifically for the Lebanese community — trained on real anonymized clinical therapy data, not internet conversations.
+            <p className="text-lg md:text-2xl text-gray-700 dark:text-gray-300 max-w-3xl mx-auto leading-relaxed">
+              My Hayat is a pre-beta prototype for reflective conversations in Lebanese Arabic and Arabizi. It is not therapy or a substitute for professional care.
             </p>
           </div>
         </section>
 
         {/* How We're Different Section */}
-        <section className="py-20 px-4 md:px-8 relative section-daylight">
+        <section className="py-12 md:py-20 px-5 md:px-8 relative section-daylight">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-16">
+            <div className="text-center mb-9 md:mb-16">
               <h2 className="text-4xl md:text-5xl font-titan mb-4">
                 <BrandSparkleTitle count={8}>Different By Design</BrandSparkleTitle>
               </h2>
               <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-                Most AI chatbots are built on generic internet data. We took a fundamentally different approach.
+                We’re exploring what it takes to make a short, reflective conversation feel natural in the languages Lebanese people use every day.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-8">
               {differentiators.map((item, i) => (
-                <MyHayatCard key={i} noPattern className="p-8 bg-white dark:bg-[#251320] hover-lift hover-border-beam group overflow-hidden">
+                <MyHayatCard key={i} noPattern className="p-5 sm:p-8 bg-white dark:bg-[#251320] hover-lift group overflow-hidden">
                   <JapaneseCubesPattern variant="hexagons" colorScheme="lavender" size={28} opacity={0.03} className="absolute inset-0 pointer-events-none -z-10 mix-blend-multiply dark:mix-blend-overlay" />
                   <div className={`h-1 bg-gradient-to-r ${item.accent} absolute top-0 left-0 right-0`} />
                   <div className={`w-16 h-16 rounded-2xl border-2 border-current flex items-center justify-center mb-6 ${item.color} group-hover:scale-110 transition-transform`}>
@@ -124,64 +122,25 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Generic vs Purpose-Built Comparison */}
-        <section className="py-20 px-4 md:px-8 relative overflow-hidden section-night">
-          <div className="absolute inset-0 gradient-warm opacity-40" />
-          <img src="/decor_wireframes_diamond.svg" alt="" className="absolute -right-20 top-10 w-64 opacity-5 hidden lg:block" />
-          
-          <div className="max-w-6xl mx-auto relative z-10">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-titan mb-4">
-                Why <span className="text-myhayat-yellow">Purpose-Built</span> Matters
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-              {/* Generic AI Column */}
-              <MyHayatCard noPattern className="p-8 bg-white dark:bg-[#1a0a14] border-gray-300 dark:border-gray-700 shadow-[6px_6px_0px_0px_#94a3b8] hover-lift">
-                <JapaneseCubesPattern variant="diamonds" colorScheme="cool" size={28} opacity={0.03} className="absolute inset-0 pointer-events-none -z-10 mix-blend-multiply dark:mix-blend-overlay" />
-                <div className="text-center mb-6">
-                  <div className="w-16 h-16 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center mx-auto mb-3">
-                    <span className="text-2xl">🤖</span>
-                  </div>
-                  <h3 className="font-titan text-xl text-gray-500">Generic AI</h3>
-                  <p className="text-sm text-gray-400">ChatGPT, Claude, Gemini</p>
-                </div>
-                <ul className="space-y-3 text-sm text-gray-500">
-                  <li className="flex items-start gap-2"><span className="text-red-400 mt-0.5">✕</span> Trained on internet data</li>
-                  <li className="flex items-start gap-2"><span className="text-red-400 mt-0.5">✕</span> Information-giving stance</li>
-                  <li className="flex items-start gap-2"><span className="text-red-400 mt-0.5">✕</span> Higher harmful response rates</li>
-                  <li className="flex items-start gap-2"><span className="text-red-400 mt-0.5">✕</span> No cultural context</li>
-                  <li className="flex items-start gap-2"><span className="text-red-400 mt-0.5">✕</span> Tells you what you want to hear</li>
-                  <li className="flex items-start gap-2"><span className="text-red-400 mt-0.5">✕</span> No clinical oversight</li>
-                </ul>
+        <section className="section-night relative isolate overflow-hidden px-5 py-12 md:px-8 md:py-20">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 gradient-warm opacity-20" />
+          <div className="mx-auto max-w-4xl">
+            <h2 className="mb-7 text-center font-titan text-3xl text-white text-balance sm:text-5xl">What to expect in pre-beta</h2>
+            <div className="grid gap-5 md:grid-cols-2 md:gap-8">
+              <MyHayatCard noPattern className="border-myhayat-pink bg-white p-5 text-gray-900 sm:p-7 dark:bg-[#251320] dark:text-gray-100">
+                <h3 className="mb-3 font-titan text-xl">What we’re building</h3>
+                <p className="leading-relaxed text-gray-700 dark:text-gray-200">Short check-ins, reflective questions, and conversations that make room for Lebanese Arabic and Arabizi.</p>
               </MyHayatCard>
-
-              {/* My Hayat Column */}
-              <MyHayatCard noPattern className="p-8 bg-white dark:bg-[#251320] border-myhayat-pink shadow-[var(--shadow-curved-pink)] ring-2 ring-myhayat-pink/20 hover-lift hover-glow">
-                <JapaneseCubesPattern variant="stars" colorScheme="pink" size={28} opacity={0.05} className="absolute inset-0 pointer-events-none -z-10 mix-blend-multiply dark:mix-blend-overlay" />
-                <div className="text-center mb-6">
-                  <div className="w-16 h-16 rounded-full bg-gradient-to-br from-myhayat-pink/20 to-myhayat-yellow/20 flex items-center justify-center mx-auto mb-3">
-                    <span className="text-2xl">💛</span>
-                  </div>
-                  <h3 className="font-titan text-xl"><BrandSparkleTitle count={4}>My Hayat</BrandSparkleTitle></h3>
-                  <p className="text-sm text-gray-400">Purpose-built for mental health</p>
-                </div>
-                <ul className="space-y-3 text-sm text-gray-300">
-                  <li className="flex items-start gap-2"><span className="text-emerald-400 mt-0.5">✓</span> Trained on anonymized clinical data</li>
-                  <li className="flex items-start gap-2"><span className="text-emerald-400 mt-0.5">✓</span> Information-gathering stance</li>
-                  <li className="flex items-start gap-2"><span className="text-emerald-400 mt-0.5">✓</span> 94% safer response profile</li>
-                  <li className="flex items-start gap-2"><span className="text-emerald-400 mt-0.5">✓</span> Lebanese cultural intelligence</li>
-                  <li className="flex items-start gap-2"><span className="text-emerald-400 mt-0.5">✓</span> Challenges you to grow</li>
-                  <li className="flex items-start gap-2"><span className="text-emerald-400 mt-0.5">✓</span> Expert clinical oversight</li>
-                </ul>
+              <MyHayatCard noPattern className="border-myhayat-yellow bg-white p-5 text-gray-900 sm:p-7 dark:bg-[#251320] dark:text-gray-100">
+                <h3 className="mb-3 font-titan text-xl">What it can’t do</h3>
+                <p className="leading-relaxed text-gray-700 dark:text-gray-200">The prototype can’t diagnose or treat a condition, replace a clinician, or provide emergency support.</p>
               </MyHayatCard>
             </div>
           </div>
         </section>
 
         {/* Crisis Stats Section */}
-        <section className="py-20 px-4 md:px-8 relative section-teal">
+        <section className="py-12 md:py-20 px-5 md:px-8 relative section-teal">
           <img src="/decor_cloud_1.svg" alt="" className="absolute top-0 right-0 w-64 opacity-10 dark:opacity-5 pointer-events-none hidden md:block" />
 
           <div className="max-w-6xl mx-auto">
@@ -190,11 +149,11 @@ export default function AboutPage() {
               <img src="/decor_flame.svg" alt="" className="inline-block w-10 h-14 ms-3 -mt-2 animate-breathe" />
             </h2>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12 relative z-10">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 mt-6 mb-9 md:mb-12 relative z-10">
               {stats.map((stat, i) => (
-                <MyHayatCard key={i} noPattern className={`p-6 text-center bg-white dark:bg-[#251320] ${stat.color} border-4 hover-lift hover-border-beam`}>
+                <MyHayatCard key={i} noPattern className={`p-3 sm:p-6 text-center bg-white dark:bg-[#251320] ${stat.color} border-4 hover-lift hover-border-beam`}>
                   <JapaneseCubesPattern variant="triangles" colorScheme="mixed" size={18} opacity={0.04} className="absolute inset-0 pointer-events-none -z-10 mix-blend-multiply dark:mix-blend-overlay" />
-                  <div className="text-4xl md:text-5xl font-titan text-myhayat-pink dark:text-myhayat-yellow mb-2">
+                  <div className="text-2xl sm:text-4xl md:text-5xl font-titan text-pink-700 dark:text-myhayat-yellow mb-2">
                     {stat.value}
                   </div>
                   <div className="text-sm md:text-base text-gray-600 dark:text-gray-400 font-medium">
@@ -216,11 +175,11 @@ export default function AboutPage() {
         </section>
 
         {/* Fictional satirical placeholder cast; no real clinical credentials implied. */}
-        <section className="py-20 px-4 md:px-8 relative section-daylight">
+        <section className="py-12 md:py-20 px-5 md:px-8 relative section-daylight">
           <img src="/decor_wireframes_globe.svg" alt="" className="absolute top-0 left-0 w-48 opacity-8 dark:opacity-5 pointer-events-none hidden lg:block" />
           
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-16">
+            <div className="text-center mb-9 md:mb-16">
               <h2 className="text-4xl md:text-5xl font-titan mb-4">
                 Meet the <span className="text-myhayat-pink">Imaginary Minds</span>
               </h2>
@@ -234,12 +193,12 @@ export default function AboutPage() {
                 <MyHayatCard key={i} noPattern className={`p-6 bg-white dark:bg-[#251320] ${member.color} ${member.shadow} hover-lift hover-glow transition-transform`}>
                   <JapaneseCubesPattern variant="waves" colorScheme="warm" size={18} opacity={0.03} className="absolute inset-0 pointer-events-none -z-10 mix-blend-multiply dark:mix-blend-overlay" />
                   <div className="flex items-center gap-4 mb-4">
-                    <div className={`w-16 h-16 rounded-full overflow-hidden border-3 ${member.color} bg-gray-100 dark:bg-gray-800`}>
+                    <div className={`size-16 shrink-0 rounded-full overflow-hidden border-3 ${member.color} bg-gray-100 dark:bg-gray-800`}>
                       <Image src={member.img} alt={member.name} width={100} height={100} className="w-full h-full object-cover" />
                     </div>
                     <div>
                       <h3 className="font-titan text-lg">{member.name}</h3>
-                      <p className="text-sm text-myhayat-pink font-medium">{member.role}</p>
+                      <p className="text-sm text-pink-700 dark:text-myhayat-pink font-semibold">{member.role}</p>
                     </div>
                   </div>
                   <p className="text-sm text-gray-500 dark:text-gray-400">{member.affiliation}</p>
@@ -250,22 +209,22 @@ export default function AboutPage() {
         </section>
 
         {/* Research CTA */}
-        <section className="mx-4 md:mx-8 mb-20">
-          <div className="max-w-6xl mx-auto relative rounded-[3rem] bg-myhayat-pink dark:bg-myhayat-pink/90 p-12 md:p-16 overflow-hidden border-4 border-myhayat-salmon shadow-[var(--shadow-curved)]">
+        <section className="mx-4 md:mx-8 mb-12 md:mb-20">
+          <div className="max-w-6xl mx-auto relative rounded-3xl md:rounded-[3rem] bg-myhayat-pink p-6 sm:p-10 md:p-16 text-[#291528] isolate overflow-hidden border-4 border-myhayat-salmon shadow-[var(--shadow-curved)]">
             <JapaneseCubesPattern size={28} opacity={0.1} className={"absolute inset-0 pointer-events-none -z-10" + " mix-blend-overlay"} />
             <img src="/decor_shooting_star.svg" alt="" className="absolute top-10 right-10 w-20 opacity-20 hidden md:block" />
             
             <div className="relative z-10 flex flex-col md:flex-row items-center gap-8">
               <div className="flex-1 text-center md:text-start space-y-4">
                 <h2 className="text-3xl md:text-5xl font-titan leading-tight">
-                  <BrandSparkleTitle count={7} color="yellow">Explore Our Research</BrandSparkleTitle>
+                  Visit the Education Hub
                 </h2>
-                <p className="text-lg text-white/90 max-w-xl">
-                  Read our clinical research, community stories, and practical guides in the Education Hub.
+                <p className="text-base md:text-lg text-[#291528] max-w-xl">
+                  Find prototype design notes, illustrative stories, and educational resources.
                 </p>
               </div>
               <BrandLinkButton href="/education-hub" variant="outline" className="shrink-0 w-full md:w-auto">
-                Education Hub <ArrowRight className="w-5 h-5" />
+                Education Hub <ArrowRight className="w-5 h-5 rtl:rotate-180" aria-hidden="true" />
               </BrandLinkButton>
             </div>
           </div>
